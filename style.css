@@ -3875,10 +3875,10 @@ html.page-arrived body::after {
 
 /* Landscape phones and short windows fall inside the one-screen lock at
    min-width 769px, which pins every page to 100vh with overflow hidden.
-   A 932x430 phone cannot hold a ~640px hero that way, and with scrolling
+   A 932x430 phone cannot hold a ~640px page that way, and with scrolling
    turned off the remainder is unreachable, so the lock lifts when the
-   viewport is too short for it. .hero keeps the overflow:hidden from its
-   base rule, which is what crops the oversized glass horizontally. */
+   viewport is too short for it. The hero lifts it at its own threshold,
+   below, since the glass can shrink to the height it is given. */
 @media (min-width: 769px) and (max-height: 700px) {
     html,
     body {
@@ -3886,6 +3886,18 @@ html.page-arrived body::after {
         overflow: visible;
     }
 
+    .work-page {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+    }
+}
+
+/* The tablet hero carries the glass at full column width, so it runs out
+   of room first and gives up the one screen at 700px. The desktop hero
+   below scales the glass to the height it has, so it holds out until the
+   text column itself no longer fits. */
+@media (min-width: 769px) and (max-width: 1024px) and (max-height: 700px) {
     .hero {
         height: auto;
         min-height: 0;
@@ -3895,11 +3907,63 @@ html.page-arrived body::after {
         height: auto;
         padding: 20px 0;
     }
+}
 
-    .work-page {
+/* =========================================
+   DESKTOP HOME -- ONE SCREEN, FOOTER ON THE GLASS
+
+   The artwork is 906 x 832 with the teal card's lower edge at 688.1, so
+   the glass is 0.9183 of its width tall and the teal edge falls at
+   0.8271 of that height -- 0.7596 of the width. Those ratios do the work
+   here. The glass takes the widest size the screen's height allows, and
+   .hero-content ends exactly where the teal does, which is where the
+   footer draws its rule: 66px for the glass's own lift, plus the 20px
+   the footer holds above the rule.
+   ========================================= */
+@media (min-width: 1025px) {
+    .hero {
+        /* 70vw - 15px restates the old `width: 140%` of the right column.
+           The last term is the widest glass whose teal edge still leaves
+           room for the header, the footer and the hero's padding. */
+        --mag-w: min(calc(70vw - 15px), 800px, calc((100svh - 117px) * 1.31664));
+    }
+
+    .hero-content {
+        flex: 0 0 auto;
+        height: calc(var(--mag-w) * 0.759553 - 86px);
+    }
+
+    /* Anchored to the column's right edge instead of centred in it, so
+       the glass bleeds off the side of the screen by the same amount at
+       every size it takes; 104px restores the overhang the centred 800px
+       glass had. min-width:0 stops it setting its own column's minimum
+       width, which was squeezing the text column on narrow desktops. */
+    .magnifier {
+        width: var(--mag-w);
+        min-width: 0;
+        max-width: none;
+        justify-self: end;
+        transform: translate(104px, -66px);
+    }
+
+    /* Sits under the teal edge rather than at the foot of the screen. */
+    .hero-footer {
+        margin-top: 0;
+    }
+}
+
+/* Below this the text column alone no longer clears the header, so the
+   desktop hero gives up the one screen too. */
+@media (min-width: 1025px) and (max-height: 610px) {
+    .hero {
         height: auto;
         min-height: 0;
-        overflow: visible;
+    }
+
+    .hero-content {
+        flex: 0 0 auto;
+        height: auto;
+        padding: 20px 0;
     }
 }
 
