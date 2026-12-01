@@ -56,8 +56,44 @@
         var middle = (count - 1) / 2;
         var reach = Math.max(1, middle);
 
+        // Declared before layout() because layout() clears them when it
+        // switches into the stacked phone layout, and it runs once on the
+        // way in, before the animation would otherwise set them up.
+        var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
+        var bodies = [];
+        var state = { hovered: -1, time: 0, layer: -1 };
+        var raf = 0;
+        var last = performance.now();
+
+        // A fan needs width to read. A phone has none, so the three cards
+        // end up overlapping and clipped. Below this the fan is switched
+        // off and the cards fall back to normal flow, stacked one per row
+        // by .bounce-cards--stacked in the stylesheet.
+        var narrow = window.matchMedia ? window.matchMedia('(max-width: 768px)') : null;
+        function stacked() { return !!(narrow && narrow.matches); }
+
         // Recompute sizes and slots so the fan fits the container width.
         function layout() {
+            if (stacked()) {
+                root.classList.remove('bounce-cards--ready');
+                root.classList.add('bounce-cards--stacked');
+                // Hand every inline value the fan set back to the stylesheet.
+                root.style.height = '';
+                root.style.removeProperty('--bounce-cards-size');
+                root.style.removeProperty('--bounce-cards-scale');
+                cards.forEach(function (el) {
+                    el.style.transform = '';
+                    el.style.zIndex = '';
+                    el.removeAttribute('data-active');
+                });
+                bodies = [];
+                state.hovered = -1;
+                state.layer = -1;
+                settings.slots = null;
+                return;
+            }
+            root.classList.remove('bounce-cards--stacked');
+            root.classList.add('bounce-cards--ready');
             var hoverWidth = base.spread * (count - 1) + base.cardSize * base.hoverScale + base.pushDistance;
             var available = root.clientWidth || hoverWidth;
             var k = Math.min(1, available / hoverWidth);
@@ -87,14 +123,7 @@
             root.style.height = Math.ceil(settings.cardSize * base.hoverScale + Math.abs(base.arc * k) + 60) + 'px';
         }
 
-        root.classList.add('bounce-cards--ready');
         layout();
-
-        var reduce = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : false;
-        var bodies = [];
-        var state = { hovered: -1, time: 0, layer: -1 };
-        var raf = 0;
-        var last = performance.now();
 
         function body(i) {
             if (!bodies[i]) {
@@ -116,6 +145,7 @@
 
         function frame(now) {
             raf = 0;
+            if (stacked()) return;
             var dt = Math.min(1 / 30, Math.max(1 / 240, (now - last) / 1000));
             last = now;
             state.time += dt;
@@ -187,7 +217,7 @@
         }
 
         function wake() {
-            if (raf) return;
+            if (raf || stacked()) return;
             last = performance.now();
             raf = requestAnimationFrame(frame);
         }
@@ -195,6 +225,7 @@
         // Choose the card nearest the pointer by its resting slot, so cards
         // sliding around don't make the hover flicker.
         function pick(event) {
+            if (stacked() || !settings.slots) return -1;
             var rect = root.getBoundingClientRect();
             var px = event.clientX - rect.left - rect.width / 2;
             var py = event.clientY - rect.top - rect.height / 2;
@@ -261,6 +292,12 @@
                 layout();
                 wake();
             });
+        }
+
+        if (narrow) {
+            var onBreak = function () { layout(); wake(); };
+            if (narrow.addEventListener) narrow.addEventListener('change', onBreak);
+            else if (narrow.addListener) narrow.addListener(onBreak);
         }
 
         wake();

@@ -3915,3 +3915,50 @@ html.page-arrived body::after {
         inset: -4px -14px;
     }
 }
+
+
+/* =========================================
+   WORK CARDS — STACKED ON PHONES
+
+   The fan needs about 1245px to lay three 420px cards out side by side.
+   A phone gives it around 345px, so the cards scale down to roughly
+   100px, overlap, and clip their own titles. Below 768px bounce-cards.js
+   switches off the fan and adds .bounce-cards--stacked instead, which
+   drops the cards back into normal flow at a readable size.
+   ========================================= */
+
+@media (max-width: 768px) {
+    .bounce-cards--stacked {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+        width: 100%;
+        /* the fan sets an inline height; the JS clears it on the way in */
+        height: auto;
+    }
+
+    .bounce-cards--stacked .bounce-cards__card {
+        /* relative, not static: .project-card__art and .project-status are
+           absolutely positioned against the card. */
+        position: relative;
+        width: 100%;
+        max-width: 340px;
+        aspect-ratio: 1;
+        transform: none;
+    }
+
+    /* The card's padding and type are all calc(... * --bounce-cards-scale),
+       drawn for the 420px card the fan starts from. The fan normally sets
+       this per frame; stacked, nothing does, so it would snap back to full
+       size inside a 340px card. 340/420 keeps the proportions. */
+    .bounce-cards--stacked {
+        --bounce-cards-scale: 0.81;
+    }
+
+    /* Three stacked cards are taller than the screen, so the row should
+       start at the top rather than centre a column that overflows it. */
+    .work-page .work {
+        align-items: flex-start;
+    }
+}
