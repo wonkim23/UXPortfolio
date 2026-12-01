@@ -2104,6 +2104,20 @@ a.play-card__link:focus-visible {
         overflow: visible;
     }
 
+    /* The home page is the only one left on the lock, and overflow:hidden
+       takes away the elastic pull every other page has at the top of its
+       scroll -- the window feels dead rather than fixed. One pixel of
+       slack hands the bounce back: the page can be tugged and springs
+       straight back, with nowhere to actually travel to. */
+    html:has(.hero),
+    html:has(.hero) body {
+        overflow: visible;
+    }
+
+    html:has(.hero) body {
+        min-height: calc(100svh + 1px);
+    }
+
     .work-page.about-page,
     .work-page.case-page,
     .work-page.play-page {
