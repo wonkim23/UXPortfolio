@@ -5,7 +5,7 @@
    hover; that part is pure CSS (see .play-card__link in style.css), so
    this file only deals the cards in on load.
 
-   Markup lives in contact.html. A card carries its project's colours as
+   Markup lives in play.html. A card carries its project's colours as
    --accent / --accent-ink / --accent-deep, its eyebrow and title, and a
    corner of the work in .play-card__peek. Copy a .play-card block to add
    one — the grid grows and scrolls.
