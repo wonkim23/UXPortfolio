@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Play | Won Kim</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script src="page-transition.js"></script>
+    <script src="rubber-nav.js" defer></script>
+</head>
+
+<body>
+
+    <section class="work-page play-page">
+
+        <!-- Navigation (same as the work page) -->
+        <header class="work-header">
+
+            <!-- Main nav (rubber-nav.js). WON goes home. -->
+            <nav class="rubber-nav" aria-label="Main">
+                <a class="rubber-nav__item rubber-nav__item--home" href="index.html" data-color="#FDFCFC" data-ink="#1C2628" data-transition-to="#FDFCFC">WON</a>
+                <a class="rubber-nav__item" href="about.html" data-color="#F7DBB8" data-ink="#1C2628" data-transition-to="#F7DBB8">about</a>
+                <a class="rubber-nav__item" href="work.html" data-color="#FF8F3C" data-ink="#1C2628" data-transition-to="#FF8F3C">work</a>
+                <a class="rubber-nav__item" href="contact.html" aria-current="page" data-color="#8CE7DB" data-ink="#1C2628" data-transition-to="#8CE7DB">play</a>
+                <div class="rubber-nav__thumb" aria-hidden="true">
+                    <span class="rubber-nav__item rubber-nav__item--home rubber-nav__copy">WON</span>
+                    <span class="rubber-nav__item rubber-nav__copy">about</span>
+                    <span class="rubber-nav__item rubber-nav__copy">work</span>
+                    <span class="rubber-nav__item rubber-nav__copy">play</span>
+                </div>
+            </nav>
+        </header>
+
+        <div class="header-divider"></div>
+
+        <!-- Play Section: cards dealt from the Play button into a grid (play.js),
+             each panel a link out to the piece. -->
+        <!-- Play section: an opening line over the holographic grid, then
+             six cards. Each card is one link that presses into its colour
+             block on hover. Copy a .play-card block to add more. -->
+        <main class="play">
+            <div class="play-intro">
+                <!-- Holographic grid (grid-scan.js). Decorative only.
+                     The room's lines are darker than the page so the
+                     grid actually reads; the scan is a lighter teal than
+                     the lines are dark, so it passes over them as light
+                     rather than as ink. -->
+                <div class="grid-scan"
+                     data-light-mode="true"
+                     data-lines-color="#C2CCCC"
+                     data-scan-color="#1FCCB5"
+                     data-cells="9"
+                     data-depth="4"
+                     data-depth-fade="0.72"
+                     data-parallax="0.5"
+                     data-shading="0.3"
+                     data-reflection="0.2"
+                     data-glow="0.4"
+                     data-scan-width="1"
+                     data-scan-duration="3.4"
+                     data-scan-delay="5"
+                     data-trail="0.4"
+                     data-dpr="1.5"></div>
+                <h1>some things that I’ve played around with...</h1>
+            </div>
+            <div class="play-divider" aria-hidden="true"></div>
+
+            <div class="play-grid">
+                <div class="play-card" style="--accent: #C9CFCC; --accent-ink: #1C2628; --tint: #F5F6F5; --accent-deep: #5E6B6D;">
+                    <div class="play-card__link play-card__link--progress">
+                        <p class="play-card__eyebrow">NEXT UP <span>(IN PROGRESS)</span></p>
+                        <h3 class="play-card__title">Something new, soon.</h3>
+                    </div>
+                </div>
+                <div class="play-card" style="--accent: #DBBA43; --accent-ink: #1C2628; --tint: #FBF9EF; --accent-deep: #8B7113;">
+                    <a class="play-card__link"
+                       href="https://www.figma.com/design/GsU6ZD8H2XrGsdgkvti6jw/Concert-Tour-%E2%80%94-Landing-Page?node-id=0-1" target="_blank" rel="noopener"
+                       aria-label="Concert tour landing page — opens in Figma">
+                        <p class="play-card__eyebrow">BRUNO MARS TOUR <span>(LANDING PAGE)</span></p>
+                        <h3 class="play-card__title">The Moonlight Concert.</h3>
+                        <span class="play-card__peek" aria-hidden="true">
+                            <img src="assets/play-landing-page.png" alt="" loading="lazy">
+                        </span>
+                    </a>
+                </div>
+                <div class="play-card" style="--accent: #4C7231; --accent-ink: #FFFFFF; --tint: #F5F9F1; --accent-deep: #4B792A;">
+                    <a class="play-card__link"
+                       href="https://www.figma.com/design/cdvVBDceMPRlQaf0zRhZyJ/Infographic---Icon-Set?node-id=0-1" target="_blank" rel="noopener"
+                       aria-label="Campus waste infographic — opens in Figma">
+                        <p class="play-card__eyebrow">CAMPUS WASTE <span>(INFOGRAPHIC)</span></p>
+                        <h3 class="play-card__title">Out of your hand, still on Earth.</h3>
+                        <span class="play-card__peek" aria-hidden="true">
+                            <img src="assets/play-infographic.png" alt="" loading="lazy">
+                        </span>
+                    </a>
+                </div>
+                <div class="play-card" style="--accent: #C22E29; --accent-ink: #FFFFFF; --tint: #FBF0EF; --accent-deep: #CB2520;">
+                    <a class="play-card__link"
+                       href="https://www.figma.com/design/JgeMwFwfN4YWuFPhuGN550/Constitution-as-Typography?node-id=0-1" target="_blank" rel="noopener"
+                       aria-label="The Constitution set as typography — opens in Figma">
+                        <p class="play-card__eyebrow">AMENDMENT XXVI <span>(TYPOGRAPHY)</span></p>
+                        <h3 class="play-card__title">Old enough to fight, old enough to vote.</h3>
+                        <span class="play-card__peek" aria-hidden="true">
+                            <img src="assets/play-constitution.png" alt="" loading="lazy">
+                        </span>
+                    </a>
+                </div>
+                <div class="play-card" style="--accent: #895ED4; --accent-ink: #FFFFFF; --tint: #F4F0FB; --accent-deep: #8756DC;">
+                    <a class="play-card__link"
+                       href="https://www.figma.com/design/hVE1eMdl1Wgd9QIMtZz1v6/Palette-Studies?node-id=0-1" target="_blank" rel="noopener"
+                       aria-label="Palette studies — opens in Figma">
+                        <p class="play-card__eyebrow">COLOR THEORY <span>(PALETTE STUDY)</span></p>
+                        <h3 class="play-card__title">Monochromatic, tetradic, analogous.</h3>
+                        <span class="play-card__peek" aria-hidden="true">
+                            <img src="assets/play-palette-studies.png" alt="" loading="lazy">
+                        </span>
+                    </a>
+                </div>
+                <div class="play-card" style="--accent: #6DD9FD; --accent-ink: #1C2628; --tint: #EFF8FB; --accent-deep: #047CA4;">
+                    <a class="play-card__link"
+                       href="https://www.figma.com/design/8VnskVycjzsmXXekiREmEJ/Event-Series?node-id=0-1" target="_blank" rel="noopener"
+                       aria-label="Author talk poster series — opens in Figma">
+                        <p class="play-card__eyebrow">AUTHOR TALK <span>(EVENT SERIES)</span></p>
+                        <h3 class="play-card__title">Four takes on one poster.</h3>
+                        <span class="play-card__peek" aria-hidden="true">
+                            <img src="assets/play-event-series.png" alt="" loading="lazy">
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </main>
+
+    </section>
+
+    <!-- Site footer. Replace the placeholder links (email, LinkedIn). -->
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__intro">
+                <h2>Thanks for looking a little closer.</h2>
+                <p>
+                    Every project here began with a small observation.<br>
+                    Let’s connect, share ideas, and keep exploring.
+                </p>
+                <p class="site-footer__copy">© Won Kim, 2026</p>
+            </div>
+
+            <nav class="site-footer__cols" aria-label="Footer">
+                <div class="site-footer__col">
+                    <h3>Contact</h3>
+                    <a href="mailto:wkwon12305@gmail.com">Email</a>
+                    <a href="https://www.linkedin.com/in/won-k-b5202040b" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+                <div class="site-footer__col">
+                    <h3>Navigation</h3>
+                    <a href="about.html" data-transition-color="#F7DBB8">About</a>
+                    <a href="work.html" data-transition-color="#FF8F3C">Work</a>
+                    <a href="contact.html" data-transition-color="#8CE7DB">Play</a>
+                    <!-- Put your resume at assets/resume.pdf (or change the link) -->
+                    <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+                </div>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="grid-scan.js" defer></script>
+    <script src="play.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Future Compass — Microsoft Copilot Productathon, 60-minute concept -->
+    <title>Future Compass | Won Kim</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script src="page-transition.js"></script>
+    <script src="rubber-nav.js" defer></script>
+</head>
+
+<body>
+
+    <section class="work-page case-page">
+
+        <!-- Navigation (same as every other page) -->
+        <header class="work-header">
+
+            <!-- Main nav (rubber-nav.js). WON goes home. -->
+            <nav class="rubber-nav" aria-label="Main">
+                <a class="rubber-nav__item rubber-nav__item--home" href="index.html" data-color="#FDFCFC" data-ink="#1C2628" data-transition-to="#FDFCFC">WON</a>
+                <a class="rubber-nav__item" href="about.html" data-color="#F7DBB8" data-ink="#1C2628" data-transition-to="#F7DBB8">about</a>
+                <a class="rubber-nav__item" href="work.html" aria-current="page" data-color="#FF8F3C" data-ink="#1C2628" data-transition-to="#FF8F3C">work</a>
+                <a class="rubber-nav__item" href="contact.html" data-color="#8CE7DB" data-ink="#1C2628" data-transition-to="#8CE7DB">play</a>
+                <div class="rubber-nav__thumb" aria-hidden="true">
+                    <span class="rubber-nav__item rubber-nav__item--home rubber-nav__copy">WON</span>
+                    <span class="rubber-nav__item rubber-nav__copy">about</span>
+                    <span class="rubber-nav__item rubber-nav__copy">work</span>
+                    <span class="rubber-nav__item rubber-nav__copy">play</span>
+                </div>
+            </nav>
+        </header>
+
+        <div class="header-divider"></div>
+
+        <main class="case">
+
+            <!--
+                Section rail (line-sidebar.js). To add or remove a section,
+                copy or delete an <li> here and the matching <section> below
+                — the link's href must match the section's id. The 01, 02, 03
+                numbers and the marker lines are added by the script.
+            -->
+            <aside class="case-rail">
+                <nav
+                    class="line-sidebar"
+                    data-line-sidebar
+                    aria-label="Case study sections"
+                    data-accent-color="#F28329"
+                    data-text-color="#6E8084"
+                    data-marker-color="#C3D0D1"
+                    data-proximity-radius="120"
+                    data-max-shift="18"
+                    data-falloff="smooth"
+                    data-marker-length="46"
+                    data-item-gap="22"
+                    data-font-size="1"
+                    data-smoothing="120"
+                    data-scroll-offset="110"
+                >
+                    <ul class="line-sidebar__list">
+                        <li class="line-sidebar__item"><a href="#overview">Overview</a></li>
+                        <li class="line-sidebar__item"><a href="#challenge">The challenge</a></li>
+                        <li class="line-sidebar__item"><a href="#research">Research</a></li>
+                        <li class="line-sidebar__item"><a href="#problem">Define</a></li>
+                        <li class="line-sidebar__item"><a href="#ideas">Ideation</a></li>
+                        <li class="line-sidebar__item"><a href="#solution">Solution</a></li>
+                        <li class="line-sidebar__item"><a href="#reflection">Reflection</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <div class="case-body">
+
+                <a class="case-back" href="work.html" data-transition-color="#FF8F3C">
+                    <span aria-hidden="true">&larr;</span> All work
+                </a>
+
+                <!-- 01. Overview -->
+                <section class="case-section" id="overview">
+                    <p class="case-eyebrow">01 / Overview <span class="case-status">60-minute challenge</span></p>
+                    <h1 data-blur-text data-start="200" data-delay="80">Future Compass</h1>
+                    <p class="case-lead" data-blur-text data-start="600" data-delay="25">
+                        Turning information overload into meaningful learning direction.
+                    </p>
+                    <p>
+                        Future Compass is an AI-powered learning companion concept for teenagers aged
+                        14–18 who want to explore emerging fields like artificial intelligence and
+                        UX/UI design.
+                    </p>
+                    <p>
+                        Instead of overwhelming students with countless online resources, it helps them
+                        discover their interests, identify relevant learning opportunities, and build
+                        personalized learning paths at a manageable pace.
+                    </p>
+
+                    <!-- Cover artwork, drawn inline so it picks up the page’s own type.
+                         Colours live in style.css under FUTURE COMPASS COVER. -->
+                    <figure class="case-figure case-figure--cover" data-blur-in data-start="500">
+                        <svg class="fc-cover" viewBox="0 0 1600 900" role="img" aria-labelledby="fcCoverTitle">
+                            <title id="fcCoverTitle">Future Compass — the project wordmark beside a compass rose, with a dotted learning path running through it.</title>
+                            <defs>
+                                <linearGradient id="fcField" x1="0" y1="0" x2="0.4" y2="1">
+                                    <stop offset="0" stop-color="#15323A"/>
+                                    <stop offset="1" stop-color="#0A1E25"/>
+                                </linearGradient>
+                                <radialGradient id="fcGlow" cx="0.74" cy="0.5" r="0.45">
+                                    <stop offset="0" stop-color="#8CE7DB" stop-opacity="0.16"/>
+                                    <stop offset="1" stop-color="#8CE7DB" stop-opacity="0"/>
+                                </radialGradient>
+                            </defs>
+
+                            <rect width="1600" height="900" fill="url(#fcField)"/>
+                            <rect width="1600" height="900" fill="url(#fcGlow)"/>
+
+                            <!-- Compass rose: the direction half of the idea -->
+                            <g>
+                                <circle class="fc-cover__ring" cx="1180" cy="450" r="250"/>
+                                <circle class="fc-cover__ring" cx="1180" cy="450" r="196"/>
+                                <g class="fc-cover__ticks">
+                                    <line class="fc-cover__tick--long" x1="1180.0" y1="200.0" x2="1180.0" y2="152.0"/>
+                                    <line x1="1212.6" y1="202.1" x2="1215.5" y2="180.3"/>
+                                    <line x1="1244.7" y1="208.5" x2="1250.4" y2="187.3"/>
+                                    <line x1="1275.7" y1="219.0" x2="1284.1" y2="198.7"/>
+                                    <line x1="1305.0" y1="233.5" x2="1316.0" y2="214.4"/>
+                                    <line x1="1332.2" y1="251.7" x2="1345.6" y2="234.2"/>
+                                    <line class="fc-cover__tick--long" x1="1356.8" y1="273.2" x2="1390.7" y2="239.3"/>
+                                    <line x1="1378.3" y1="297.8" x2="1395.8" y2="284.4"/>
+                                    <line x1="1396.5" y1="325.0" x2="1415.6" y2="314.0"/>
+                                    <line x1="1411.0" y1="354.3" x2="1431.3" y2="345.9"/>
+                                    <line x1="1421.5" y1="385.3" x2="1442.7" y2="379.6"/>
+                                    <line x1="1427.9" y1="417.4" x2="1449.7" y2="414.5"/>
+                                    <line class="fc-cover__tick--long" x1="1430.0" y1="450.0" x2="1478.0" y2="450.0"/>
+                                    <line x1="1427.9" y1="482.6" x2="1449.7" y2="485.5"/>
+                                    <line x1="1421.5" y1="514.7" x2="1442.7" y2="520.4"/>
+                                    <line x1="1411.0" y1="545.7" x2="1431.3" y2="554.1"/>
+                                    <line x1="1396.5" y1="575.0" x2="1415.6" y2="586.0"/>
+                                    <line x1="1378.3" y1="602.2" x2="1395.8" y2="615.6"/>
+                                    <line class="fc-cover__tick--long" x1="1356.8" y1="626.8" x2="1390.7" y2="660.7"/>
+                                    <line x1="1332.2" y1="648.3" x2="1345.6" y2="665.8"/>
+                                    <line x1="1305.0" y1="666.5" x2="1316.0" y2="685.6"/>
+                                    <line x1="1275.7" y1="681.0" x2="1284.1" y2="701.3"/>
+                                    <line x1="1244.7" y1="691.5" x2="1250.4" y2="712.7"/>
+                                    <line x1="1212.6" y1="697.9" x2="1215.5" y2="719.7"/>
+                                    <line class="fc-cover__tick--long" x1="1180.0" y1="700.0" x2="1180.0" y2="748.0"/>
+                                    <line x1="1147.4" y1="697.9" x2="1144.5" y2="719.7"/>
+                                    <line x1="1115.3" y1="691.5" x2="1109.6" y2="712.7"/>
+                                    <line x1="1084.3" y1="681.0" x2="1075.9" y2="701.3"/>
+                                    <line x1="1055.0" y1="666.5" x2="1044.0" y2="685.6"/>
+                                    <line x1="1027.8" y1="648.3" x2="1014.4" y2="665.8"/>
+                                    <line class="fc-cover__tick--long" x1="1003.2" y1="626.8" x2="969.3" y2="660.7"/>
+                                    <line x1="981.7" y1="602.2" x2="964.2" y2="615.6"/>
+                                    <line x1="963.5" y1="575.0" x2="944.4" y2="586.0"/>
+                                    <line x1="949.0" y1="545.7" x2="928.7" y2="554.1"/>
+                                    <line x1="938.5" y1="514.7" x2="917.3" y2="520.4"/>
+                                    <line x1="932.1" y1="482.6" x2="910.3" y2="485.5"/>
+                                    <line class="fc-cover__tick--long" x1="930.0" y1="450.0" x2="882.0" y2="450.0"/>
+                                    <line x1="932.1" y1="417.4" x2="910.3" y2="414.5"/>
+                                    <line x1="938.5" y1="385.3" x2="917.3" y2="379.6"/>
+                                    <line x1="949.0" y1="354.3" x2="928.7" y2="345.9"/>
+                                    <line x1="963.5" y1="325.0" x2="944.4" y2="314.0"/>
+                                    <line x1="981.7" y1="297.8" x2="964.2" y2="284.4"/>
+                                    <line class="fc-cover__tick--long" x1="1003.2" y1="273.2" x2="969.3" y2="239.3"/>
+                                    <line x1="1027.8" y1="251.7" x2="1014.4" y2="234.2"/>
+                                    <line x1="1055.0" y1="233.5" x2="1044.0" y2="214.4"/>
+                                    <line x1="1084.3" y1="219.0" x2="1075.9" y2="198.7"/>
+                                    <line x1="1115.3" y1="208.5" x2="1109.6" y2="187.3"/>
+                                    <line x1="1147.4" y1="202.1" x2="1144.5" y2="180.3"/>
+                                </g>
+                                <!-- Needle, pointing north-east toward the path -->
+                                <g transform="rotate(38 1180 450)">
+                                    <path class="fc-cover__needle" d="M1180 282 L1218 450 L1180 618 L1142 450 Z"/>
+                                    <path class="fc-cover__needle--live" d="M1180 282 L1218 450 L1142 450 Z"/>
+                                </g>
+                                <circle class="fc-cover__hub" cx="1180" cy="450" r="13"/>
+                            </g>
+
+                            <!-- Learning path: the pace half of the idea -->
+                            <path class="fc-cover__path" d="M-40 742 C 300 742, 360 596, 640 580 C 900 566, 980 432, 1180 450 C 1400 470, 1500 330, 1680 300"/>
+                            <g class="fc-cover__node">
+                                <circle cx="152" cy="740" r="15"/>
+                                <circle cx="640" cy="580" r="15"/>
+                                <circle cx="1180" cy="450" r="15"/>
+                                <circle cx="1498" cy="334" r="15"/>
+                            </g>
+
+                            <text class="fc-cover__word" x="110" y="430">Future</text>
+                            <text class="fc-cover__word" x="110" y="572">Compass</text>
+                            <rect class="fc-cover__rule" x="112" y="624" width="150" height="5" rx="2.5"/>
+                        </svg>
+                        <figcaption>
+                            A concept, not a built product — everything below was produced inside a
+                            single 60-minute session.
+                        </figcaption>
+                    </figure>
+
+                    <dl class="case-meta">
+                        <div class="case-meta__row">
+                            <dt>Project type</dt>
+                            <dd>Product strategy / AI product concept</dd>
+                        </div>
+                        <div class="case-meta__row">
+                            <dt>Challenge</dt>
+                            <dd>Microsoft Copilot Productathon</dd>
+                        </div>
+                        <div class="case-meta__row">
+                            <dt>Timeline</dt>
+                            <dd>60 minutes</dd>
+                        </div>
+                        <div class="case-meta__row">
+                            <dt>Audience</dt>
+                            <dd>Teenagers aged 14–18</dd>
+                        </div>
+                        <div class="case-meta__row">
+                            <dt>Role</dt>
+                            <dd>Product ideation, problem framing, product strategy, concept development</dd>
+                        </div>
+                        <div class="case-meta__row">
+                            <dt>Tools</dt>
+                            <!-- Add any others you actually used -->
+                            <dd>Microsoft Copilot</dd>
+                        </div>
+                    </dl>
+
+                    <p class="case-statement">
+                        A one-hour challenge to turn a broad problem into a focused product concept,
+                        using AI as a thought partner.
+                    </p>
+                </section>
+
+                <!-- 02. The challenge -->
+                <section class="case-section" id="challenge">
+                    <p class="case-eyebrow">02 / The challenge</p>
+                    <h2>Designing for the next billion internet users.</h2>
+                    <p>The challenge started with an intentionally broad question:</p>
+
+                    <blockquote class="case-quote">
+                        How would you design a product for the next billion internet users?
+                    </blockquote>
+
+                    <p>
+                        With only 60 minutes to explore, define, and pitch an idea, the first problem
+                        was deciding which problem was worth solving.
+                    </p>
+
+                    <h3 class="case-subhead">A problem bigger than information access</h3>
+                    <p>
+                        As more people come online, the amount of available information keeps growing.
+                        But having access to more information does not make it easier to find reliable
+                        answers or make informed decisions.
+                    </p>
+                    <p>I started by mapping out several challenges facing internet users.</p>
+
+                    <div class="case-cards">
+                        <div class="case-card">
+                            <p class="case-label case-label--accent">01</p>
+                            <h3>Information overload</h3>
+                            <p>Too much content makes it hard to identify what is relevant or worth attention.</p>
+                        </div>
+                        <div class="case-card">
+                            <p class="case-label case-label--accent">02</p>
+                            <h3>Misinformation</h3>
+                            <p>Unreliable sources make it difficult to separate facts from misleading claims.</p>
+                        </div>
+                        <div class="case-card">
+                            <p class="case-label case-label--accent">03</p>
+                            <h3>AI-generated content</h3>
+                            <p>A growing volume of generated content raises new questions about credibility and originality.</p>
+                        </div>
+                        <div class="case-card">
+                            <p class="case-label case-label--accent">04</p>
+                            <h3>Conflicting advice</h3>
+                            <p>Different sources contradict each other, leaving people unsure which direction to follow.</p>
+                        </div>
+                        <div class="case-card">
+                            <p class="case-label case-label--accent">05</p>
+                            <h3>Digital literacy</h3>
+                            <p>Access to technology does not mean people know how to navigate, evaluate, and use information well.</p>
+                        </div>
+                    </div>
+
+                    <p class="case-note">
+                        Rather than trying to solve all five, I wanted to find one group of people who
+                        live with these problems and work out where a product could make a real
+                        difference for them.
+                    </p>
+                </section>
+
+                <!-- 03. Research -->
+                <section class="case-section" id="research">
+                    <p class="case-eyebrow">03 / Research</p>
+                    <h2>Understanding who needs direction, not more information.</h2>
+                    <p>
+                        I considered several possible audiences — entrepreneurs, migrant workers,
+                        caregivers, university students, young professionals — and kept coming back to
+                        younger users who are just beginning to explore their interests and career
+                        possibilities.
+                    </p>
+
+                    <p class="case-note case-note--top">
+                        A note on what this section is. With 60 minutes on the clock there were no user
+                        interviews and no usability testing. What follows is exploratory: my own
+                        experience, AI-assisted brainstorming, and published secondary research.
+                    </p>
+
+                    <h3 class="case-subhead">Starting with a familiar experience</h3>
+                    <p>
+                        My own experience as a university student exploring AI and UX/UI design became
+                        the starting point. I had been using AI for schoolwork, searching, and everyday
+                        questions, but I found it hard to work out how to go deeper into the field.
+                    </p>
+                    <p>
+                        There were countless tutorials, courses, articles, and tools. Finding
+                        information was never the problem. The problem was knowing where to start,
+                        which resources were worth the time, and how to build knowledge without
+                        drowning in options.
+                    </p>
+                    <p>
+                        That made me wonder whether younger students hit the same wall earlier, with
+                        less experience and far less structured guidance around them.
+                    </p>
+
+                    <h3 class="case-subhead">Narrowing the audience</h3>
+                    <p>
+                        I shifted the focus to teenagers aged 14–18. At that stage people are starting
+                        to explore career interests in an increasingly AI-driven world, often without a
+                        clear sense of which skills matter or where to find learning they can trust.
+                    </p>
+
+                    <div class="case-person case-person--wide">
+                        <p class="case-person__tag">Target audience</p>
+                        <h4>Teenagers aged 14–18</h4>
+                        <p class="case-label">Interests</p>
+                        <p>Artificial intelligence, technology, UX research, UI design.</p>
+                        <p class="case-label">Likely challenges</p>
+                        <ul>
+                            <li>Uncertainty about where to begin.</li>
+                            <li>Limited experience evaluating online resources.</li>
+                            <li>Difficulty identifying which opportunities are relevant.</li>
+                            <li>No structured learning direction.</li>
+                            <li>Feeling overwhelmed by the sheer number of options.</li>
+                        </ul>
+                    </div>
+
+                    <h3 class="case-subhead">Supporting the opportunity with secondary research</h3>
+                    <p>Published figures backed up the shape of the opportunity.</p>
+
+                    <ul class="case-stats">
+                        <li>
+                            <p class="case-stats__figure">70%</p>
+                            <p class="case-stats__claim">of teens have used at least one generative AI tool.</p>
+                            <p class="case-stats__source">
+                                <a href="https://about.commonsensemedia.org/press-room/press-releases/new-report-shows-students-are-embracing-artificial-intelligence-despite-lack-of-parent-awareness-and" target="_blank" rel="noopener">Common Sense Media</a>
+                            </p>
+                        </li>
+                        <li>
+                            <p class="case-stats__figure">53%</p>
+                            <p class="case-stats__claim">of teens use AI for homework help.</p>
+                            <p class="case-stats__source">
+                                <a href="https://about.commonsensemedia.org/press-room/press-releases/new-report-shows-students-are-embracing-artificial-intelligence-despite-lack-of-parent-awareness-and" target="_blank" rel="noopener">Common Sense Media</a>
+                            </p>
+                        </li>
+                        <li>
+                            <p class="case-stats__figure">39%</p>
+                            <p class="case-stats__claim">of workers’ core skills are expected to change by 2030.</p>
+                            <p class="case-stats__source">
+                                <a href="https://www.weforum.org/publications/the-future-of-jobs-report-2025/3-skills-outlook" target="_blank" rel="noopener">World Economic Forum, Future of Jobs 2025</a>
+                            </p>
+                        </li>
+                    </ul>
+
+                    <h3 class="case-subhead">Working with Copilot</h3>
+                    <p>
+                        Copilot was the thought partner for the hour — pressure-testing the audience
+                        choice and pulling the published figures above. Two moments from that session:
+                    </p>
+                    <div class="case-sketches">
+                        <figure class="case-figure case-figure--art">
+                            <a href="assets/fc-copilot-1.jpg" target="_blank" rel="noopener">
+                                <img src="assets/fc-copilot-1.jpg" loading="lazy" decoding="async"
+                                     alt="A Copilot conversation. Asked for relevant statistics from credible sources, it returns the Common Sense Media figures on teen AI use and the World Economic Forum figure on changing core skills, with citations.">
+                            </a>
+                            <figcaption>
+                                Sourcing the numbers — and the advice to use only one or two, tied
+                                directly to the problem statement.
+                            </figcaption>
+                        </figure>
+                        <figure class="case-figure case-figure--art">
+                            <a href="assets/fc-copilot-2.jpg" target="_blank" rel="noopener">
+                                <img src="assets/fc-copilot-2.jpg" loading="lazy" decoding="async"
+                                     alt="A Copilot conversation about targeting a younger audience. It argues 14 to 18 year olds are a stronger target than college students, who already have professors, majors, advisors and career centres, and lists the questions a 15 year old is trying to answer.">
+                            </a>
+                            <figcaption>
+                                Pressure-testing the audience. The argument that stuck: college
+                                students already have advisors and requirements; a 15-year-old has
+                                almost none of that.
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <p class="case-takeaway">
+                        <strong>Takeaway</strong> Young people are already surrounded by AI and digital
+                        learning. Access is not the gap — knowing how to navigate it is.
+                    </p>
+                </section>
+
+                <!-- 04. Define -->
+                <section class="case-section" id="problem">
+                    <p class="case-eyebrow">04 / Define</p>
+                    <h2>The problem wasn’t finding information. It was knowing what to do with it.</h2>
+                    <p>
+                        As the audience got more specific, my understanding of the problem changed.
+                        I had assumed the issue was information overload — but better access to
+                        information would not have fixed what these students were actually stuck on.
+                    </p>
+                    <p>
+                        They also need help deciding what is relevant, what to trust, and what to
+                        learn next.
+                    </p>
+
+                    <h3 class="case-subhead">How the problem changed</h3>
+                    <ol class="case-stages">
+                        <li class="case-stage">
+                            <p class="case-label case-label--accent">Stage 01 — Initial understanding</p>
+                            <h4>“There’s too much information.”</h4>
+                            <p>The internet offers an overwhelming amount of material, so useful content is hard to pick out.</p>
+                        </li>
+                        <li class="case-stage">
+                            <p class="case-label case-label--accent">Stage 02 — Reframing</p>
+                            <h4>“Students don’t know what deserves their attention.”</h4>
+                            <p>The problem runs past access. Students struggle to judge resources and decide where to put their time.</p>
+                        </li>
+                        <li class="case-stage">
+                            <p class="case-label case-label--accent">Stage 03 — The opportunity</p>
+                            <h4>“Young people need a clearer path to learning.”</h4>
+                            <p>Rather than serving up more resources, a product could help students find their interests and move through learning at a pace they can handle.</p>
+                        </li>
+                    </ol>
+
+                    <h3 class="case-subhead">Key insights</h3>
+                    <div class="case-insights">
+                        <div class="case-insight">
+                            <p class="case-label case-label--accent">Insight 01</p>
+                            <h4>More information does not mean better learning.</h4>
+                            <p>An abundance of resources makes it harder, not easier, for a beginner to choose a starting point.</p>
+                        </div>
+                        <div class="case-insight">
+                            <p class="case-label case-label--accent">Insight 02</p>
+                            <h4>Recommendations need explanations.</h4>
+                            <p>People should understand why something was recommended rather than trusting a generated suggestion on faith.</p>
+                        </div>
+                        <div class="case-insight">
+                            <p class="case-label case-label--accent">Insight 03</p>
+                            <h4>Learning should happen progressively.</h4>
+                            <p>Skills take time. The experience should support gradual understanding, practice, and reflection.</p>
+                        </div>
+                        <div class="case-insight">
+                            <p class="case-label case-label--accent">Insight 04</p>
+                            <h4>Guidance should evolve with the learner.</h4>
+                            <p>Interests, experience, and goals shift. Recommendations should move with them.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="case-subhead">Problem statement</h3>
+                    <p>
+                        Teenagers interested in emerging fields like AI and UX/UI design face an
+                        overwhelming amount of online learning material without knowing which of it is
+                        relevant, trustworthy, or pitched at their level.
+                    </p>
+                    <p>
+                        They need more than access to information. They need guidance that helps them
+                        identify what to learn, understand why it matters, and decide what to do next.
+                    </p>
+
+                    <blockquote class="case-quote">
+                        How might we help teenagers discover their interests and build confidence
+                        through personalized, trustworthy, and manageable learning experiences?
+                    </blockquote>
+
+                    <p class="case-statement">
+                        The opportunity: turn information overload into structured learning direction.
+                    </p>
+                </section>
+
+                <!-- 05. Ideation -->
+                <section class="case-section" id="ideas">
+                    <p class="case-eyebrow">05 / Ideation</p>
+                    <h2>From finding information to supporting learning.</h2>
+                    <p>
+                        With the problem clearer, I worked through several ways an AI-powered product
+                        could help. The concept went through three forms before it settled.
+                    </p>
+
+                    <ol class="case-stages">
+                        <li class="case-stage">
+                            <p class="case-label case-label--accent">Concept 01</p>
+                            <h4>Trust Layer</h4>
+                            <p>
+                                An AI layer that helps people evaluate information rather than just
+                                find more of it — whether a source is credible, why it might be
+                                useful, how sources compare, and what deserves attention.
+                            </p>
+                            <p class="case-stage__why">
+                                <strong>Why it moved on</strong> It addressed credibility but stayed
+                                too broad. I wanted a specific audience and a more tangible need.
+                            </p>
+                        </li>
+                        <li class="case-stage">
+                            <p class="case-label case-label--accent">Concept 02</p>
+                            <h4>AI Career GPS</h4>
+                            <p>
+                                A personalized platform for navigating learning and career options:
+                                understand a student’s background, generate a roadmap, recommend
+                                resources, and explain each choice.
+                            </p>
+                            <p class="case-stage__why">
+                                <strong>Why it moved on</strong> A roadmap tells you where to go, but
+                                it says nothing about how people actually build a skill over time.
+                            </p>
+                        </li>
+                        <li class="case-stage case-stage--final">
+                            <p class="case-label case-label--accent">Concept 03 — Final direction</p>
+                            <h4>Future Compass</h4>
+                            <p>
+                                An AI-powered learning companion that helps teenagers discover
+                                interests and develop skills through personalized, gradual learning
+                                journeys.
+                            </p>
+                            <p class="case-stage__why">
+                                <strong>The shift</strong> Instead of focusing only on where to go,
+                                the product helps you understand how to get there.
+                            </p>
+                        </li>
+                    </ol>
+
+                    <p class="case-statement">
+                        Most platforms provide information. Future Compass provides direction.
+                    </p>
+
+                    <h3 class="case-subhead">Where it sits</h3>
+                    <p>
+                        Rather than competing head-on with search engines or course platforms, Future
+                        Compass connects three things that are usually separate: a learner’s
+                        interests, their learning goals, and the resources worth their time.
+                    </p>
+                </section>
+
+                <!-- 06. Solution -->
+                <section class="case-section" id="solution">
+                    <p class="case-eyebrow">06 / Solution <span class="case-status">Concept</span></p>
+                    <h2>Meet Future Compass.</h2>
+                    <p>
+                        Future Compass is an AI-powered learning companion for teenagers aged 14–18
+                        who want to explore fields like artificial intelligence and UX/UI design.
+                    </p>
+                    <p>
+                        Instead of handing over hundreds of resources, it helps them discover their
+                        interests, find the opportunities that fit, and build a learning path at
+                        their own pace.
+                    </p>
+
+                    <p class="case-note case-note--top">
+                        Everything in this section is a proposed experience. Nothing here was built,
+                        prototyped, or tested within the hour.
+                    </p>
+
+                    <h3 class="case-subhead">Core product experience</h3>
+                    <ol class="case-findings">
+                        <li class="case-finding">
+                            <p class="case-label case-label--accent">Feature 01</p>
+                            <h4>Interest assessment</h4>
+                            <p>
+                                Understand the learner before recommending anything. The system takes
+                                in a student’s interests, current experience, and goals to establish
+                                a starting point.
+                            </p>
+                        </li>
+                        <li class="case-finding">
+                            <p class="case-label case-label--accent">Feature 02</p>
+                            <h4>Personalized learning roadmap</h4>
+                            <p>
+                                Turn broad interests into manageable steps. Rather than an
+                                overwhelming list of courses, learning is organized into a
+                                progressive path.
+                            </p>
+                        </li>
+                        <li class="case-finding">
+                            <p class="case-label case-label--accent">Feature 03</p>
+                            <h4>Trusted resource recommendations</h4>
+                            <p>Every recommendation explains itself:</p>
+                            <ul class="case-list case-list--tight">
+                                <li>Why it was selected.</li>
+                                <li>How it relates to the learner’s goals.</li>
+                                <li>What they can expect to get out of it.</li>
+                                <li>Any limitations or tradeoffs worth knowing.</li>
+                            </ul>
+                        </li>
+                        <li class="case-finding">
+                            <p class="case-label case-label--accent">Feature 04</p>
+                            <h4>Progress tracking</h4>
+                            <p>
+                                Support learning past the first recommendation. Students track what
+                                they have covered, reflect on it, and adjust direction as their
+                                interests develop.
+                            </p>
+                        </li>
+                    </ol>
+
+                    <h3 class="case-subhead">What the AI is for</h3>
+                    <p>
+                        AI acts as a learning guide and a decision-support tool — not an
+                        unquestionable authority. Four jobs:
+                    </p>
+                    <div class="case-cards">
+                        <div class="case-card">
+                            <h3>Personalization</h3>
+                            <p>Adapting recommendations to individual interests and experience.</p>
+                        </div>
+                        <div class="case-card">
+                            <h3>Explanation</h3>
+                            <p>Making every recommendation understandable and transparent.</p>
+                        </div>
+                        <div class="case-card">
+                            <h3>Adaptation</h3>
+                            <p>Adjusting the path based on feedback and progress.</p>
+                        </div>
+                        <div class="case-card">
+                            <h3>Discovery</h3>
+                            <p>Surfacing related skills and emerging opportunities.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="case-subhead">Scoping an MVP</h3>
+                    <p>
+                        With an hour on the clock, deciding what <em>not</em> to build mattered as
+                        much as the idea itself. Four capabilities make the first version:
+                    </p>
+                    <ul class="case-list">
+                        <li>Interest assessment.</li>
+                        <li>Personalized learning roadmap.</li>
+                        <li>Trusted resource recommendations.</li>
+                        <li>Progress tracking.</li>
+                    </ul>
+                    <p>Anything more advanced waits for a later iteration.</p>
+
+                    <h3 class="case-subhead">Competitive landscape</h3>
+                    <table class="case-table case-table--landscape">
+                        <caption class="case-label">Where the alternatives stop</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Product</th>
+                                <th scope="col">What it does</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">ChatGPT</th>
+                                <td data-label="What it does">General AI assistance and information discovery.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Google</th>
+                                <td data-label="What it does">Search and access to a wide range of information.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Coursera</th>
+                                <td data-label="What it does">Structured courses and educational content.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">LinkedIn Learning</th>
+                                <td data-label="What it does">Professional skill development and guided courses.</td>
+                            </tr>
+                            <tr class="case-table__highlight">
+                                <th scope="row">Future Compass</th>
+                                <td data-label="What it does">A learning companion that connects interests, resource discovery, and structured progression.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3 class="case-subhead">How I would measure it</h3>
+                    <div class="case-insights">
+                        <div class="case-insight">
+                            <p class="case-label case-label--accent">Metric 01</p>
+                            <h4>User action rate</h4>
+                            <p>Are people actually taking the next recommended step?</p>
+                        </div>
+                        <div class="case-insight">
+                            <p class="case-label case-label--accent">Metric 02</p>
+                            <h4>Learning confidence</h4>
+                            <p>Do they feel clearer about what to learn and where to begin?</p>
+                        </div>
+                        <div class="case-insight">
+                            <p class="case-label case-label--accent">Metric 03</p>
+                            <h4>Return rate</h4>
+                            <p>Do they come back to continue the journey?</p>
+                        </div>
+                    </div>
+
+                    <h3 class="case-subhead">The biggest tradeoff</h3>
+                    <blockquote class="case-quote">
+                        Personalization versus trust. Sharper personalization makes learning feel
+                        relevant — but the product has to keep explaining itself, and never let an
+                        AI-generated suggestion pass as automatically credible.
+                    </blockquote>
+                </section>
+
+                <!-- 07. Reflection -->
+                <section class="case-section" id="reflection">
+                    <p class="case-eyebrow">07 / Reflection</p>
+                    <h2>Building direction out of ambiguity.</h2>
+                    <p>
+                        Working an open-ended challenge in 60 minutes pushed me past generating ideas
+                        and into deciding which problem was worth solving at all.
+                    </p>
+                    <p>
+                        What stuck with me is that product thinking starts with the people behind the
+                        problem, not the problem in the abstract.
+                    </p>
+
+                    <ul class="case-list">
+                        <li><strong>Start with the problem, not the solution.</strong> My instinct was to go straight to organizing and evaluating information. Narrowing the audience is what revealed the real opportunity.</li>
+                        <li><strong>AI should support critical thinking.</strong> Putting AI in a product does not make it valuable. The recommendations have to be understandable, useful, and worth trusting.</li>
+                        <li><strong>Learning takes more than recommendations.</strong> Finding someone a resource is the first step, not the whole job. The experience has to carry them forward.</li>
+                        <li><strong>Prioritization creates focus.</strong> An hour forced me to separate what the concept needed from what it could grow into later.</li>
+                    </ul>
+
+                    <h3 class="case-subhead">What I would do next</h3>
+                    <ul class="case-list case-list--tight">
+                        <li>Interview teenagers aged 14–18 about how they actually explore interests and find learning resources.</li>
+                        <li>Validate whether overload and missing guidance are real problems for them, or just real for me.</li>
+                        <li>Test different ways of explaining credibility and the reasoning behind a recommendation.</li>
+                        <li>Build an interactive prototype of the learning roadmap.</li>
+                        <li>Run usability testing to see whether the experience genuinely helps someone decide what to do next.</li>
+                    </ul>
+
+                    <p class="case-statement">
+                        Young people don’t need more information. They need help deciding what
+                        deserves their attention, and a guide they can trust to set the pace.
+                    </p>
+                    <p>
+                        Future Compass is my exploration of how AI might move past producing answers
+                        and become a more thoughtful companion in the process of learning.
+                    </p>
+
+                    <nav class="case-next" aria-label="All case studies">
+                        <a class="case-back case-next__back" href="work.html" data-transition-color="#FF8F3C">
+                            <span aria-hidden="true">&larr;</span> All work
+                        </a>
+                        <ol class="case-jump">
+                        <li class="case-jump__item">
+                            <a href="project.html" data-transition-color="#2E1B52" data-transition-origin=".case-jump__name" style="--jump-color: #2E1B52">
+                                <span class="case-jump__num">01</span>
+                                <span class="case-jump__name">Dubble</span>
+                                <span class="case-jump__go" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </li>
+                        <li class="case-jump__item">
+                            <span class="case-jump__current" aria-current="page">
+                                <span class="case-jump__num">02</span>
+                                <span class="case-jump__name">Future Compass</span>
+                                <span class="case-jump__here">You are here</span>
+                            </span>
+                        </li>
+                        <li class="case-jump__item">
+                            <a href="project-three.html" data-transition-color="#ECEEEE" data-transition-origin=".case-jump__name" style="--jump-color: #213A18">
+                                <span class="case-jump__num">03</span>
+                                <span class="case-jump__name">GolfFinderUW</span>
+                                <span class="case-jump__go" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </li>
+                        </ol>
+                    </nav>
+                </section>
+
+            </div>
+
+        </main>
+
+    </section>
+
+    <!-- Site footer. Replace the placeholder links (email, LinkedIn). -->
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__intro">
+                <h2>Thanks for looking a little closer.</h2>
+                <p>
+                    Every project here began with a small observation.<br>
+                    Let’s connect, share ideas, and keep exploring.
+                </p>
+                <p class="site-footer__copy">© Won Kim, 2026</p>
+            </div>
+
+            <nav class="site-footer__cols" aria-label="Footer">
+                <div class="site-footer__col">
+                    <h3>Contact</h3>
+                    <a href="mailto:wkwon12305@gmail.com">Email</a>
+                    <a href="https://www.linkedin.com/in/won-k-b5202040b" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+                <div class="site-footer__col">
+                    <h3>Navigation</h3>
+                    <a href="about.html" data-transition-color="#F7DBB8">About</a>
+                    <a href="work.html" data-transition-color="#FF8F3C">Work</a>
+                    <a href="contact.html" data-transition-color="#8CE7DB">Play</a>
+                    <!-- Put your resume at assets/resume.pdf (or change the link) -->
+                    <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+                </div>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- Back-to-top button, bottom right (scroll-top.js) -->
+    <button class="scroll-top" type="button" data-scroll-top data-show-after="480" aria-label="Back to top"></button>
+
+    <script src="blur-text.js" defer></script>
+    <script src="line-sidebar.js" defer></script>
+    <script src="scroll-top.js" defer></script>
+</body>
+</html>

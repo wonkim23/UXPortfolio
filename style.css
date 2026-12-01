@@ -1,0 +1,3822 @@
+/* =========================================
+   WON KIM — PORTFOLIO STYLES
+   ========================================= */
+
+:root {
+    --background: #FDFCFC;
+    --primary: #1E3238;
+    --accent: #A8C7C3;
+    --secondary-bg: #DCEAE8;
+    --secondary-text: #44575B;
+    --peach: #F7DBB8;
+    --orange: #F28329;
+    /* University of Washington brand, used only on the Dubble cover */
+    --uw-purple: #4B2E83;
+    --uw-gold: #B7A57A;
+    --black: #000000;
+    --divider: #D9D8CE;
+
+    /* Neutral placeholder for images not added yet: soft grey with a
+       thin image icon. Swap in a real <img> to replace it. */
+    --ph-bg: linear-gradient(150deg, #F3F4F4 0%, #E5E8E8 100%);
+    --ph-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none' stroke='%23879294' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='6' y='9' width='36' height='30' rx='4'/%3E%3Ccircle cx='17' cy='19' r='3.5'/%3E%3Cpath d='M6 33l11-10 8 7 6-5 11 9'/%3E%3C/svg%3E");
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--background);
+    color: var(--primary);
+    font-family: "Manrope", sans-serif;
+}
+
+/* Hidden SVG filter definitions used by ripple.js. */
+.svg-filters {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+/* =========================================
+   SHARED BRAND
+   ========================================= */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    color: var(--primary);
+    text-decoration: none;
+}
+
+.brand-logo {
+    display: block;
+    width: 34px;
+    height: 34px;
+    object-fit: contain;
+}
+
+.brand-name {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    transition: color 0.25s ease, letter-spacing 0.25s ease;
+}
+
+/* Brand hover: logo tilts up, label warms to orange and opens out */
+.brand-logo {
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.brand:hover .brand-logo,
+.brand:focus-visible .brand-logo {
+    transform: scale(1.12) rotate(-10deg);
+}
+
+.brand:hover .brand-name,
+.brand:focus-visible .brand-name {
+    color: var(--orange);
+    letter-spacing: 2px;
+}
+
+.brand:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 6px;
+    border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .brand-logo,
+    .brand-name {
+        transition: color 0.25s ease;
+    }
+
+    .brand:hover .brand-logo,
+    .brand:focus-visible .brand-logo {
+        transform: none;
+    }
+
+    .brand:hover .brand-name,
+    .brand:focus-visible .brand-name {
+        letter-spacing: 1.5px;
+    }
+}
+
+.header-divider,
+.footer-line {
+    width: 100%;
+    height: 1px;
+    background: var(--divider);
+}
+
+/* =========================================
+   HOME PAGE
+   ========================================= */
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-height: 0;
+    padding: 40px 3.5% 30px; /* matches .work-page */
+    overflow: hidden;
+    background: var(--background);
+}
+
+.hero-header {
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    padding-bottom: 25px; /* matches .work-header */
+}
+
+/* Same header height as inner pages (46px nav pills + 25px padding),
+   so the logo and divider sit in the same spot everywhere. */
+.hero-header,
+.work-header {
+    min-height: 71px;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    height: clamp(470px, 42vw, 620px);
+    min-height: 0;
+}
+
+.hero-text {
+    width: 100%;
+    align-self: center;
+    position: relative;
+    z-index: 2;
+    text-align: left;
+    transform: translate(40px, -100px);
+}
+
+.greeting {
+    margin: 0 0 24px;
+    color: var(--primary);
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.hero h1 {
+    margin: 0;
+    color: #3D4C48;
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(58px, 5.2vw, 78px);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -4px;
+}
+
+.subtitle {
+    max-width: 410px;
+    margin: 38px 0 0;
+    color: #4A5855;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.hero-caption {
+    margin-top: 45px;
+    transform: translateY(-20px);
+}
+
+.caption-line {
+    display: block;
+    width: 50px;
+    height: 1px;
+    margin-bottom: 18px;
+    background: var(--orange);
+}
+
+.hero-caption p {
+    margin: 0;
+    color: var(--secondary-text);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+}
+
+/* Magnifying glass and clickable label hover states. */
+.magnifier {
+    display: block;
+    justify-self: center;
+    position: relative;
+    z-index: 1;
+    width: 140%;
+    max-width: 800px;
+    margin: 0;
+    transform: translate(85px, -110px);
+}
+
+.magnifier-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/*
+   Invisible link hit areas align with ABOUT, WORK, and PLAY
+   in the supplied 906 × 832 SVG viewBox.
+*/
+.magnifier-link {
+    position: absolute;
+    z-index: 5;
+    display: block;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 180ms ease,
+                box-shadow 180ms ease,
+                transform 180ms ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/*
+   Word layers: full-size copies of the SVG canvas holding just one word,
+   stacked exactly over the base image. Hovering a link pops its word.
+*/
+.magnifier-word {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: auto;
+    pointer-events: none;
+    transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1),
+                filter 220ms ease;
+}
+
+.word-about   { transform-origin: 55.2% 31.0%; }
+.word-work    { transform-origin: 40.2% 38.7%; }
+.word-play    { transform-origin: 24.6% 46.3%; }
+
+.about-link:is(:hover, :focus-visible) ~ .word-about,
+.work-link:is(:hover, :focus-visible) ~ .word-work,
+.play-link:is(:hover, :focus-visible) ~ .word-play {
+    transform: scale(1.18) translateY(-1.2%);
+    filter: drop-shadow(0 6px 6px rgba(41, 67, 74, 0.25));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .magnifier-word {
+        transition: none;
+    }
+}
+
+.magnifier-link:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+/* Positions of the three words in the SVG. */
+.about-link {
+    left: 47.4%;
+    top: 29.1%;
+    width: 16.0%;
+    height: 4.2%;
+}
+
+.work-link {
+    left: 32.8%;
+    top: 36.7%;
+    width: 14.3%;
+    height: 4.2%;
+}
+
+.play-link {
+    left: 18.6%;
+    top: 44.2%;
+    width: 11.9%;
+    height: 4.3%;
+}
+
+/* =========================================
+   WORK PAGE
+   ========================================= */
+
+.work-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    padding: 40px 3.5% 30px;
+    background: var(--background);
+}
+
+.work-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    padding-bottom: 25px;
+}
+
+.work-header .navbar,
+.work-header .nav-links {
+    display: flex;
+    align-items: center;
+}
+
+.work-header .nav-links {
+    gap: 35px;
+}
+
+.work-header .nav-links a {
+    display: inline-block;
+    padding: 9px 22px;
+    border: 1px solid rgba(34, 46, 48, 0.14);
+    border-radius: 50px;
+    background: #FFFFFF;
+    box-shadow: 0 1px 2px rgba(34, 46, 48, 0.06),
+                0 4px 10px -4px rgba(34, 46, 48, 0.12);
+    color: #1C2628;
+    font-family: "Manrope", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    text-transform: lowercase;
+    transition: transform 0.2s ease,
+                background-color 0.2s ease,
+                border-color 0.2s ease,
+                box-shadow 0.2s ease,
+                color 0.2s ease;
+}
+
+/* Hover: lift slightly and darken the outline */
+.work-header .nav-links a:hover {
+    border-color: rgba(34, 46, 48, 0.32);
+    box-shadow: 0 2px 4px rgba(34, 46, 48, 0.08),
+                0 10px 18px -8px rgba(34, 46, 48, 0.22);
+    transform: translateY(-2px);
+}
+
+/* Current page: soft charcoal with off-white text */
+.work-header .nav-links a.active {
+    border-color: #1C2628;
+    background: #222E30;
+    color: #FDFCFC;
+}
+
+.work-header .nav-links a.active:hover {
+    background: #2E3C3F;
+}
+
+.work-header .nav-links a:focus-visible {
+    outline: 2px solid #222E30;
+    outline-offset: 3px;
+}
+
+/* Cards fill the space between header and footer, centered. */
+.work-page .work {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 2.5%;
+    background: var(--background);
+}
+
+/* =========================================
+   BOUNCE CARDS (bounce-cards.js)
+   Without JS, cards show as a simple wrapping row.
+   ========================================= */
+
+.bounce-cards {
+    --bounce-cards-size: 300px;
+    --bounce-cards-scale: 1;
+    --bounce-cards-border: 5px;
+    --bounce-cards-border-color: #ffffff;
+    --bounce-cards-radius: 22px;
+    --bounce-cards-shadow: 0 1px 2px rgba(41, 67, 74, 0.12),
+                           0 10px 28px -6px rgba(41, 67, 74, 0.32);
+    --bounce-cards-shadow-active: 0 2px 4px rgba(41, 67, 74, 0.14),
+                                  0 22px 44px -10px rgba(41, 67, 74, 0.42);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 35px;
+}
+
+.bounce-cards__card {
+    position: relative;
+    display: block;
+    width: var(--bounce-cards-size);
+    max-width: 100%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: var(--bounce-cards-border) solid var(--bounce-cards-border-color);
+    border-radius: var(--bounce-cards-radius);
+    background-color: var(--bounce-cards-border-color);
+    box-shadow: var(--bounce-cards-shadow);
+    transition: box-shadow 0.3s ease;
+}
+
+.bounce-cards--ready {
+    display: block;
+    position: relative;
+    width: 100%;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.bounce-cards--ready .bounce-cards__card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    max-width: none;
+    transform: translate(-50%, -50%) scale(0);
+    will-change: transform;
+}
+
+.bounce-cards__card[data-active] {
+    box-shadow: var(--bounce-cards-shadow-active);
+}
+
+.bounce-cards__card:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+}
+
+.bounce-cards__card > img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Project content on each card */
+
+.project-card {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Cover art behind the card's text panel */
+.project-card__art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+}
+
+/* Placeholder cover until a real image is added. The first two cards are
+   left out: they carry their own inline cover art. */
+.project-three {
+    background-image: var(--ph-icon), var(--ph-bg);
+    background-position: center 36%, center;
+    background-size: calc(52px * var(--bounce-cards-scale, 1)), cover;
+    background-repeat: no-repeat;
+}
+
+/* Status badge — add <span class="project-status">Ongoing project</span>
+   as the first child of a card to mark it as not finished yet. It pins
+   to the card's top-right corner and scales with the card. The text is
+   uppercased in CSS, so write it in sentence case. */
+.project-status {
+    position: absolute;
+    top: calc(18px * var(--bounce-cards-scale, 1));
+    right: calc(18px * var(--bounce-cards-scale, 1));
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: calc(6px * var(--bounce-cards-scale, 1));
+    padding: calc(6px * var(--bounce-cards-scale, 1)) calc(12px * var(--bounce-cards-scale, 1));
+    border-radius: 999px;
+    background: var(--peach);
+    box-shadow: 0 4px 12px -5px rgba(41, 67, 74, 0.4);
+    color: var(--primary);
+    font-size: calc(10.5px * var(--bounce-cards-scale, 1));
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.project-status::before {
+    content: "";
+    width: calc(6px * var(--bounce-cards-scale, 1));
+    height: calc(6px * var(--bounce-cards-scale, 1));
+    border-radius: 50%;
+    background: var(--orange);
+}
+
+/* ---- GolfFinderUW cover (work.html) ----
+   Flat vector in the same manner as the other two covers: gradients in
+   the markup, linework and tints here so they stay themeable. */
+.golf-cover__cloud ellipse {
+    fill: #FFFFFF;
+    opacity: 0.78;
+}
+
+.golf-cover__trees {
+    fill: #27472E;
+    opacity: 0.92;
+}
+
+.golf-cover__pole {
+    stroke: #F2F4EE;
+    stroke-width: 5;
+    stroke-linecap: round;
+}
+
+.golf-cover__flag {
+    fill: #C7402F;
+}
+
+.golf-cover__cup {
+    fill: #1E3617;
+    opacity: 0.55;
+}
+
+.golf-cover__shadow {
+    fill: #10220C;
+    opacity: 0.18;
+}
+
+/* a hairline so the ball keeps its edge against a bright fairway */
+.golf-cover__rim {
+    fill: none;
+    stroke: #A8B6A4;
+    stroke-width: 2;
+    opacity: 0.5;
+}
+
+.golf-cover__gleam {
+    fill: #FFFFFF;
+    opacity: 0.6;
+}
+
+.golf-cover__stripes path {
+    fill: #FFFFFF;
+    opacity: 0.05;
+}
+
+/* The category is the topmost line in this block, so it was landing in
+   the transparent end of the wash — only about a third opaque — and
+   reading straight over the artwork. Extra top padding gives the fade
+   somewhere to happen above the text, and the opaque stop now reaches
+   past the category rather than stopping below it. */
+.project-card__text {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: calc(48px * var(--bounce-cards-scale)) calc(22px * var(--bounce-cards-scale)) calc(22px * var(--bounce-cards-scale));
+    background: linear-gradient(to top, rgba(253, 252, 252, 0.97) 72%, rgba(253, 252, 252, 0));
+}
+
+.project-category {
+    margin: 0;
+    color: var(--secondary-text);
+    font-size: calc(11px * var(--bounce-cards-scale));
+    /* 600 like every other eyebrow on the site; it was inheriting 400,
+       which is thin for letterspaced caps this small */
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.project-card h2 {
+    margin: 6px 0;
+    color: var(--primary);
+    font-size: calc(24px * var(--bounce-cards-scale));
+}
+
+.project-summary {
+    margin: 0;
+    color: var(--secondary-text);
+    font-size: calc(14px * var(--bounce-cards-scale));
+    line-height: 1.5;
+}
+
+/* Footer pinned to the bottom of the screen on every page, so the line
+   and @WON KIM sit at the same height everywhere. */
+.work-page > main {
+    flex: 1;
+}
+
+.hero-footer,
+.work-footer {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.hero-footer p,
+.work-footer p {
+    margin: 22px 0 0;
+}
+
+/* Footer matches the header brand label ("WON / UX DESIGN"). */
+.hero-footer p,
+.work-footer p {
+    color: var(--primary);
+    font-family: "Manrope", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+/* =========================================
+   ABOUT PAGE
+   ========================================= */
+
+.about {
+    padding: 80px 10%;
+}
+
+.about h1 {
+    color: var(--black);
+    font-size: 48px;
+}
+
+/* About and Play content sits in a centred column with space either side. */
+.about-page .about {
+    width: 100%;
+    max-width: 1120px;
+    margin-right: auto;
+    margin-left: auto;
+}
+
+/* Play runs the full width between the page's side padding, so its divider
+   lines up with the one under the header and the cards sit flush with both. */
+.play-page .play {
+    width: 100%;
+}
+
+/* About page content lines up with the logo and divider. */
+.about-page .about {
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+    padding: 40px 0 64px;
+}
+
+.about-section-title {
+    margin: 0 0 28px;
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 600;
+}
+
+/* 1. Intro — text left, larger image right and a bit higher */
+.about-intro {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 5%;
+}
+
+.about-intro__text {
+    max-width: 600px;
+    color: var(--secondary-text);
+    font-size: 15.5px;
+    line-height: 1.65;
+}
+
+.about-eyebrow {
+    margin: 0 0 14px;
+    color: var(--secondary-text);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.about-page .about-intro h1 {
+    margin: 0 0 14px;
+    color: #3D4C48;
+    font-size: clamp(36px, 3.4vw, 50px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -1.5px;
+}
+
+/* Heading + social icons on one row. Icons are simple line drawings in
+   the site's stroke style, not brand logos. */
+.about-headline {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 18px;
+    margin: 0 0 14px;
+}
+
+.about-headline h1 {
+    flex: 0 0 auto;
+}
+
+.about-page .about-intro .about-headline h1 {
+    margin: 0;
+}
+
+.about-socials {
+    display: flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about-socials a {
+    display: block;
+    color: var(--primary);
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.about-socials a:hover,
+.about-socials a:focus-visible {
+    transform: translateY(-2px);
+    color: var(--orange);
+}
+
+.about-socials a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+    border-radius: 8px;
+}
+
+.about-socials svg {
+    display: block;
+    width: 28px;
+    height: 28px;
+}
+
+/* Text button sized to the icons' visible outline: the 18.8-unit rect plus
+   its 1.8-unit stroke = 20.6 of a 24 viewBox, rendered at 28px = 24px tall. */
+.about-socials .resume-button {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 14px;
+    border: 2.1px solid currentColor;
+    border-radius: 6.4px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+    line-height: 1;
+    text-decoration: none;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.about-page .about-intro__text p.about-lead {
+    margin: 0 0 22px;
+    text-wrap: balance;
+    color: #3D4C48;
+    font-size: clamp(18px, 1.5vw, 21px);
+    line-height: 1.45;
+}
+
+.about-intro__text p:not(.about-eyebrow) {
+    max-width: 540px;
+    margin: 0 0 12px;
+}
+
+/* Height follows the screen so the whole intro fits on first view. */
+.about-intro__image {
+    height: clamp(300px, calc(100svh - 200px), 560px);
+    overflow: hidden;
+    border-radius: 22px;
+}
+
+.placeholder-box > span {
+    transform: translateY(26px);
+}
+
+.about-intro__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* sit a little low in the frame, where the subject usually is */
+    object-fit: cover;
+    object-position: 50% 45%;
+}
+
+/* Grey box shown until real content is added. */
+.placeholder-box {
+    display: grid;
+    place-items: center;
+    background: var(--ph-icon) center calc(50% - 14px) / 46px no-repeat, var(--ph-bg);
+    color: #7D888A;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* 2. Gallery — pulled up toward the intro. The gallery canvas has empty
+   space above the cards, so it tucks up under its title. */
+.about-gallery {
+    margin-top: -60px;
+}
+
+.about-gallery .about-section-title {
+    position: relative;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.about-gallery .circular-gallery {
+    height: clamp(420px, 45vw, 600px);
+    margin-top: -100px;
+}
+
+
+/* 2b. Photo ring (circular-carousel.js) — the gallery turns on its own,
+   and can be dragged, thrown or clicked to bring a photo to the front. */
+.about-gallery--ring {
+    margin-top: 0;
+}
+
+.about-gallery--ring .about-section-title {
+    margin-bottom: 16px;
+}
+
+/* Height is kept close to the ring's own drawn height: the ring fits
+   itself to the container's width, so extra height is just dead space
+   between the section above and the one below. */
+.about-gallery--ring .circular-carousel {
+    height: clamp(450px, 38vw, 520px);
+    /* the ring's inside faces, tinted to the site's ink rather than black */
+    --cc-inner-color: var(--primary);
+    color: var(--secondary-text);
+}
+
+.circular-carousel {
+    --cc-fade: #000000;
+    --cc-radius: 12px;
+    --cc-inner: 0.4;
+    --cc-inner-color: #000000;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    outline: none;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.circular-carousel[data-axis='x'] {
+    touch-action: pan-x;
+}
+
+.circular-carousel[data-draggable] {
+    cursor: grab;
+}
+
+.circular-carousel[data-dragging] {
+    cursor: grabbing;
+}
+
+.circular-carousel:focus-visible {
+    box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.circular-carousel__view {
+    position: absolute;
+    inset: 0;
+}
+
+.circular-carousel[data-shape='wheel'] .circular-carousel__view {
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent);
+}
+
+.circular-carousel[data-shape='panorama'] .circular-carousel__view {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.circular-carousel__stage {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+}
+
+.circular-carousel[data-ready] .circular-carousel__stage {
+    opacity: 1;
+}
+
+.circular-carousel__camera,
+.circular-carousel__ring,
+.circular-carousel__card {
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+}
+
+.circular-carousel__camera {
+    position: relative;
+}
+
+.circular-carousel__ring,
+.circular-carousel__card {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+.circular-carousel__tile {
+    position: absolute;
+    outline: 1px solid transparent;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.circular-carousel__frame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.circular-carousel__photo {
+    position: absolute;
+    display: block;
+    max-width: none;
+    object-fit: cover;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.circular-carousel__shade,
+.circular-carousel__inner {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+/* Cards wash out into the page colour as they turn away. */
+.circular-carousel__shade {
+    background: var(--cc-fade);
+    opacity: var(--cc-depth, 0);
+}
+
+/* The inside faces, seen through the back of the ring. */
+.circular-carousel__inner {
+    background: var(--cc-inner-color);
+    opacity: var(--cc-inner);
+}
+
+.circular-carousel__caption {
+    position: absolute;
+    right: 0;
+    bottom: 22px;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 0 16px;
+    color: inherit;
+    text-align: center;
+    pointer-events: none;
+    animation: circular-carousel-reveal 900ms ease both;
+}
+
+.circular-carousel__title {
+    display: flex;
+    max-width: 100%;
+    flex-direction: column;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.35;
+    animation: circular-carousel-title 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.circular-carousel__subtitle {
+    font-weight: 400;
+    opacity: 0.6;
+}
+
+.circular-carousel__count {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    opacity: 0.5;
+}
+
+.circular-carousel__slash {
+    opacity: 0.6;
+}
+
+.circular-carousel__digits {
+    display: inline-flex;
+}
+
+.circular-carousel__digit {
+    display: inline-block;
+    height: 1em;
+    overflow: hidden;
+}
+
+.circular-carousel__reel {
+    display: flex;
+    flex-direction: column;
+    transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.circular-carousel__reel > span {
+    height: 1em;
+}
+
+.circular-carousel__live {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+@keyframes circular-carousel-title {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes circular-carousel-reveal {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .circular-carousel__stage,
+    .circular-carousel__reel {
+        transition: none;
+    }
+
+    .circular-carousel__caption,
+    .circular-carousel__title {
+        animation: none;
+    }
+}
+
+/* 3. Journey */
+.journey {
+    padding: 32px 36px;
+    border-radius: 20px;
+    background: #F2F3F3;
+}
+
+/* Journey section heading */
+.journey-header {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.journey-header .about-section-title {
+    margin: 0;
+}
+
+.journey-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.journey-item {
+    display: grid;
+    grid-template-columns: 36px 1fr auto;
+    align-items: start;
+    gap: 16px;
+}
+
+.journey-logo {
+    display: block;
+    width: 36px;
+    height: 36px;
+    border: 1px solid #E1E5E5;
+    border-radius: 8px;
+    background: var(--ph-bg);
+    object-fit: contain;
+}
+
+.journey-body p {
+    margin: 0;
+}
+
+.journey-title {
+    color: var(--primary);
+    font-size: 15px;
+}
+
+.journey-title strong {
+    font-weight: 600;
+}
+
+.journey-title span {
+    margin-left: 6px;
+    color: var(--secondary-text);
+}
+
+.journey-desc {
+    margin-top: 4px !important;
+    color: var(--secondary-text);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.journey-date {
+    margin: 0;
+    color: var(--secondary-text);
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   PLAY PAGE (play.js)
+   Big cards dealt into a 3-column grid. Two rows fill the first
+   screen; the page scrolls for more.
+   ========================================= */
+
+.play {
+    /* Six cards, two rows of three. The height is a little over half the
+       screen below the header, so a row reads as big without the second
+       row disappearing entirely. */
+    --card-h: clamp(300px, calc((100svh - 183px) / 1.7), 540px);
+    --gap: 30px;
+    padding: 0 0 48px;
+}
+
+/* Opening line, centred in the space above the cards. Its height leaves
+   the top 2/3 of the first row of cards peeking in at the bottom. */
+.play-intro {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: max(200px, calc(100svh - 111px - var(--card-h) * 2 / 3 - var(--gap) * 2 - 1px));
+    text-align: center;
+}
+
+/* Background texture sits behind the heading and fades out at the edges */
+.play-intro .grid-scan {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    /* Still fades out before the edges so there is no visible box, but
+       it holds full strength much further out — the old falloff was
+       dimming the sweep over most of its travel. */
+    -webkit-mask-image: radial-gradient(104% 94% at 50% 46%, #000 0%, rgba(0, 0, 0, 0.92) 58%, transparent 92%);
+    mask-image: radial-gradient(104% 94% at 50% 46%, #000 0%, rgba(0, 0, 0, 0.92) 58%, transparent 92%);
+}
+
+.play-intro h1 {
+    position: relative;
+    z-index: 1;
+    max-width: 18ch;
+    margin: 0;
+    color: #3D4C48;
+    font-size: clamp(34px, 3.6vw, 52px);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -1.5px;
+}
+
+.play-divider {
+    height: 1px;
+    margin-bottom: var(--gap);
+    background: var(--divider);
+}
+
+.play-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap);
+    /* The cards pull in from the page's edges, but the divider above
+       them does not — it still runs the full width to line up with the
+       rule under the header. */
+    padding: 0 clamp(0px, 3.2vw, 80px);
+}
+
+/* The peel is driven by one length. Registering it lets it animate —
+   a plain custom property would jump, and the corner's mask, the
+   revealed colour and the flap all read from this one value so they
+   stay in step. */
+@property --peel {
+    syntax: '<length>';
+    inherits: true;
+    initial-value: 0px;
+}
+
+/* The pale die-cut stroke lives on the card, not on the surface that
+   peels, so the outline stays whole while the corner lifts away inside
+   it. Clipping here also keeps the peel inside the card's curve. */
+.play-card {
+    --peel: 0px;
+    --sticker-edge: #D7DDDD;
+    --edge-w: 8px;
+    position: relative;
+    overflow: hidden;
+    /* two rows fit between the header and the bottom of the screen */
+    height: var(--card-h);
+    border: var(--edge-w) solid var(--sticker-edge);
+    border-radius: 28px;
+    /* a pale edge cannot separate the card from a near-white page on
+       its own, so it lifts off the page slightly instead */
+    box-shadow: 0 12px 26px -16px rgba(28, 38, 40, 0.3);
+    will-change: transform;
+    transition: --peel 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.play-card:hover,
+.play-card:focus-within {
+    --peel: 130px;
+    z-index: 2;
+}
+
+/* a touch further while the click is held */
+.play-card:active {
+    --peel: 142px;
+    transition-duration: 140ms;
+}
+
+/* What is hidden underneath: the project's colour, shaded toward the
+   crease where the lifted corner shuts the light out. */
+.play-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--peel);
+    height: var(--peel);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+    background: radial-gradient(125% 125% at 100% 100%,
+            rgba(18, 28, 30, 0.34) 0%,
+            rgba(18, 28, 30, 0.12) 48%,
+            transparent 76%),
+        var(--accent);
+    pointer-events: none;
+}
+
+/* The lifted corner itself — the back of the card, folded over the
+   face. A flat fold is a mirror, so the flap is the cut triangle
+   reflected across the crease, which is why it points back inward. */
+.play-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    width: var(--peel);
+    height: var(--peel);
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+    background: linear-gradient(135deg,
+        #FFFFFF 0%,
+        #FBFCFC 38%,
+        #E9EFEF 78%,
+        #D8E0E0 100%);
+    filter: drop-shadow(-4px 6px 12px rgba(28, 38, 40, 0.3));
+    pointer-events: none;
+}
+
+.play-card__link {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 34px 36px;
+    /* the outer corner less the stroke, so the curves stay concentric */
+    border-radius: 20px;
+    /* a wash of the project's own hue — built from the accent's hue at
+       a fixed lightness, not mixed with white, so the darker accents
+       keep their colour instead of washing out to grey */
+    background: var(--tint, #FFFFFF);
+    color: var(--primary);
+    text-decoration: none;
+    /* The corner is cut away rather than drawn over, so the surface and
+       the print on it lift together; the die-cut stroke is on the card
+       behind and stays whole. The cut is at 45 degrees, so a leg of
+       --peel is --peel / root 2 along the gradient's own axis. */
+    -webkit-mask-image: linear-gradient(135deg,
+        transparent 0 calc(var(--peel) * 0.7071),
+        #000 calc(var(--peel) * 0.7071 + 1px));
+    mask-image: linear-gradient(135deg,
+        transparent 0 calc(var(--peel) * 0.7071),
+        #000 calc(var(--peel) * 0.7071 + 1px));
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+}
+
+a.play-card__link:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 4px;
+}
+
+.play-card__link--progress {
+    cursor: default;
+}
+
+/* category — set like the About page's eyebrow */
+.play-card__eyebrow {
+    margin: 0 0 12px;
+    color: var(--secondary-text);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.play-card__eyebrow span {
+    font-weight: 500;
+    opacity: 0.7;
+}
+
+/* title — the loudest thing on the card, in the project's own colour
+   darkened enough to hold up on the tint. Same treatment as the page's
+   other display headings: Manrope 500, tracked in. */
+.play-card__title {
+    max-width: 14ch;
+    margin: 0;
+    color: var(--accent-deep);
+    font-size: clamp(30px, 3vw, 44px);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.034em;
+    text-wrap: balance;
+}
+
+/* On a short screen the card loses height before anything else, so the
+   title steps down to stay clear of the preview. */
+@media (max-height: 780px) {
+    .play-card__title {
+        font-size: 28px;
+    }
+}
+
+/* A corner of the work itself, bleeding off the bottom-right edge,
+   framed in the same die-cut edge as the card. */
+.play-card__peek {
+    position: absolute;
+    right: -5%;
+    bottom: -9%;
+    overflow: hidden;
+    width: 64%;
+    height: 50%;
+    --frame-radius: 24px;
+    border: var(--edge-w) solid var(--sticker-edge);
+    border-radius: var(--frame-radius);
+    background: #FFFFFF;
+    box-shadow: 0 16px 34px -18px rgba(28, 38, 40, 0.45);
+}
+
+.play-card__peek img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    /* inside the frame, so the two curves stay concentric */
+    border-radius: calc(var(--frame-radius) - var(--edge-w));
+    /* designs read from their top-left, so anchor the crop there */
+    object-fit: cover;
+    object-position: left top;
+}
+
+/* =========================================
+   GRID SCAN (grid-scan.js)
+   ========================================= */
+
+.grid-scan {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.grid-scan-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* =========================================
+   MAIN NAV (rubber-nav.js)
+   Segmented control: a rubber thumb slides between WON / about / work /
+   play and takes on each item's colour as it passes.
+   ========================================= */
+
+.work-header {
+    justify-content: center;
+}
+
+.rubber-nav {
+    --rn-track: #EEF0F0;
+    --rn-inset: 4px;
+    --rn-h: 46px;
+    --rn-radius: 23px;
+    position: relative;
+    display: inline-grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    padding: var(--rn-inset);
+    border-radius: var(--rn-radius);
+    background: var(--rn-track);
+    box-shadow: inset 0 0 0 1px rgba(28, 38, 40, 0.06),
+                inset 0 1px 2px rgba(28, 38, 40, 0.06);
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.rubber-nav__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: calc(var(--rn-h) - var(--rn-inset) * 2);
+    min-width: 96px;
+    padding: 0 22px;
+    border-radius: calc(var(--rn-radius) - var(--rn-inset));
+    color: #1C2628;
+    opacity: 0.72;
+    font-family: "Manrope", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.2px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    outline: none;
+    transition: opacity 160ms ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* WON: the home button, set like a small wordmark */
+.rubber-nav__item--home {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.rubber-nav__item[aria-current="page"] {
+    cursor: grab;
+}
+
+.rubber-nav[data-held],
+.rubber-nav[data-held] .rubber-nav__item {
+    cursor: grabbing;
+}
+
+.rubber-nav__item[data-pressed] {
+    transform: scale(0.96);
+}
+
+.rubber-nav__item:focus-visible {
+    outline: 2px solid #1C2628;
+    outline-offset: 2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .rubber-nav__item:not([aria-current="page"]):hover {
+        opacity: 1;
+    }
+}
+
+.rubber-nav__thumb {
+    position: absolute;
+    inset: var(--rn-inset);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    /* Fallback only; rubber-nav.js sets these per item from data-color /
+       data-ink. Matches the WON pill, which is where the thumb starts. */
+    background: #FDFCFC;
+    color: #1C2628;
+    pointer-events: none;
+    /* hidden until rubber-nav.js places it */
+    clip-path: inset(0 100% 0 0);
+}
+
+.rubber-nav__copy {
+    color: inherit;
+    opacity: 1;
+    cursor: default;
+}
+
+/* =========================================
+   SITE FOOTER (About, Work, Play)
+   ========================================= */
+
+.site-footer {
+    border-top: 1px solid var(--divider);
+    background: linear-gradient(180deg, var(--background) 0%, #EEF5F3 55%, #E2EEEB 100%);
+    color: var(--primary);
+}
+
+.site-footer__inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 48px;
+    padding: 50px 3.5% 28px;
+}
+
+.site-footer__intro h2 {
+    margin: 0 0 12px;
+    color: #1C2628;
+    font-size: clamp(19px, 1.7vw, 25px);
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+
+.site-footer__intro p {
+    margin: 0;
+    color: var(--secondary-text);
+    font-size: clamp(13.5px, 1.05vw, 15px);
+    line-height: 1.65;
+}
+
+.site-footer__intro .site-footer__copy {
+    margin-top: 22px;
+    font-size: 12px;
+}
+
+.site-footer__cols {
+    display: flex;
+    gap: clamp(40px, 6.5vw, 96px);
+}
+
+.site-footer__col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 11px;
+}
+
+.site-footer__col h3 {
+    margin: 0 0 4px;
+    color: #1C2628;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.site-footer__col a {
+    color: var(--secondary-text);
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 1.4px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.site-footer__col a:hover,
+.site-footer__col a:focus-visible {
+    color: var(--orange);
+    transform: translateX(3px);
+}
+
+.site-footer__col a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 4px;
+    border-radius: 3px;
+}
+
+/* =========================================
+   BLUR TEXT (blur-text.js)
+   ========================================= */
+
+.blur-text__word {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(-50px);
+    will-change: transform, filter, opacity;
+}
+
+.blur-text.is-in .blur-text__word {
+    animation: blur-text-in 0.55s cubic-bezier(0.33, 1, 0.68, 1) var(--d, 0ms) both;
+}
+
+/* Whole element (e.g. an image) blurring in as one piece */
+.blur-in {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(-50px);
+}
+
+.blur-in.is-in {
+    animation: blur-text-in 0.7s cubic-bezier(0.33, 1, 0.68, 1) var(--d, 0ms) both;
+}
+
+@keyframes blur-text-in {
+    0%   { opacity: 0;   filter: blur(10px); transform: translateY(-50px); }
+    50%  { opacity: 0.5; filter: blur(5px);  transform: translateY(5px); }
+    100% { opacity: 1;   filter: blur(0);    transform: none; }
+}
+
+.blur-text__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .play-card {
+        transition: none;
+    }
+
+    .blur-text__word,
+    .blur-text.is-in .blur-text__word,
+    .blur-in,
+    .blur-in.is-in {
+        opacity: 1;
+        filter: none;
+        transform: none;
+        animation: none;
+    }
+}
+
+/* =========================================
+   CIRCULAR GALLERY (circular-gallery.js)
+   ========================================= */
+
+.circular-gallery {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+}
+
+.circular-gallery > img {
+    display: none; /* read by the script, never shown directly */
+}
+
+.circular-gallery[data-pointer] {
+    cursor: pointer;
+}
+
+.circular-gallery[data-dragging] {
+    cursor: grabbing;
+}
+
+.circular-gallery-canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.circular-gallery-labels {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.circular-gallery-label {
+    position: absolute;
+    top: 0;
+    left: 0;
+    line-height: 1.2;
+    white-space: nowrap;
+    will-change: transform, opacity;
+}
+
+.circular-gallery-caption {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(90%, 36rem);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.circular-gallery-caption-text {
+    margin: 0;
+    line-height: 1.5;
+    opacity: 0.65;
+}
+
+.circular-gallery-close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.circular-gallery-close[data-visible] {
+    opacity: 0.8;
+    pointer-events: auto;
+}
+
+.circular-gallery-close:hover {
+    opacity: 1;
+}
+
+.circular-gallery-close:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+.circular-gallery-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =========================================
+   RESPONSIVE — TABLET
+   ========================================= */
+
+@media (max-width: 1024px) {
+    .hero-content {
+        height: 520px;
+    }
+
+    .hero h1 {
+        font-size: 56px;
+        letter-spacing: -3px;
+    }
+
+    .greeting {
+        font-size: 21px;
+    }
+
+    .magnifier {
+        width: 130%;
+        max-width: 600px;
+    }
+
+    .work-header .nav-links {
+        gap: 20px;
+    }
+
+    .play-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE — MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+    .hero {
+        padding: 25px 6%; /* matches .work-page on mobile */
+    }
+
+    .hero-header {
+        padding-bottom: 25px;
+    }
+
+    .brand-logo {
+        width: 30px;
+        height: 30px;
+    }
+
+    .brand-name {
+        font-size: 11px;
+    }
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 25px;
+        height: auto;
+        padding-top: 65px;
+    }
+
+    .hero-text {
+        transform: none;
+    }
+
+    .greeting {
+        margin-bottom: 18px;
+        font-size: 20px;
+    }
+
+    .hero h1 {
+        font-size: clamp(48px, 11vw, 65px);
+        letter-spacing: -2.5px;
+    }
+
+    .subtitle {
+        max-width: 100%;
+        margin-top: 25px;
+        font-size: 16px;
+    }
+
+    .hero-caption {
+        margin-top: 35px;
+        transform: none;
+    }
+
+    .magnifier {
+        align-self: center;
+        width: 100%;
+        max-width: 480px;
+        transform: none;
+    }
+
+    .hero-footer {
+        margin-top: 30px;
+    }
+
+    .work-page {
+        padding: 25px 6%;
+    }
+
+    .work-header {
+        align-items: center;
+    }
+
+    .rubber-nav__item {
+        min-width: 0;
+        padding: 0 14px;
+        font-size: 14px;
+    }
+
+    .work-header .nav-links {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .work-header .nav-links a {
+        padding: 9px 17px;
+        font-size: 15px;
+    }
+
+    .work-page .work {
+        padding: 40px 0;
+    }
+
+    .about {
+        padding: 60px 7%;
+    }
+
+
+    .site-footer__inner {
+        flex-direction: column;
+        padding: 44px 6% 36px;
+    }
+
+    .play-grid {
+        grid-template-columns: minmax(0, 1fr);
+        --gap: 18px;
+        padding: 0;
+    }
+
+    .play-card {
+        height: auto;
+        aspect-ratio: 1 / 1;
+        border-radius: 24px;
+    }
+
+    .play-card:hover,
+    .play-card:focus-within {
+        --peel: 96px;
+    }
+
+    .play-card:active {
+        --peel: 106px;
+    }
+
+    .play-card__link {
+        padding: 26px 28px;
+        border-radius: 16px;
+    }
+
+    .play-card__title {
+        max-width: 16ch;
+        font-size: 30px;
+    }
+
+    .play-card__peek {
+        --frame-radius: 18px;
+        width: 58%;
+        height: 46%;
+    }
+
+    /* One card per row: square gives the title and the preview room
+       that a 4:3 letterbox does not. */
+
+
+
+    /* a smaller card wants a smaller corner; touch has no hover, so this
+       mostly matters for the tap state */
+
+
+
+
+
+
+    .about-page .about {
+        gap: 52px;
+        padding: 50px 0 60px;
+    }
+
+    .about-intro {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about-intro__image {
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+
+    .about-gallery {
+        margin-top: -40px;
+    }
+
+    .about-gallery .circular-gallery {
+        margin-top: -60px;
+    }
+
+    .about-gallery--ring {
+        margin-top: 0;
+    }
+
+    .about-gallery--ring .circular-carousel {
+        height: clamp(270px, 54vw, 330px);
+    }
+
+    .journey {
+        padding: 24px 20px;
+    }
+
+    .journey-item {
+        grid-template-columns: 36px 1fr;
+    }
+
+    .journey-date {
+        grid-column: 2;
+    }
+
+    .about h1 {
+        font-size: 36px;
+    }
+}
+
+/* =========================================
+   RESPONSIVE — SMALL PHONES
+   ========================================= */
+
+@media (max-width: 400px) {
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .work-header .nav-links {
+        gap: 8px;
+    }
+
+    .work-header .nav-links a {
+        padding: 8px 13px;
+        font-size: 14px;
+    }
+}
+
+/* =========================================
+   HOMEPAGE — FIT ONE SCREEN ON DESKTOP
+   Keep the previously approved layout intact.
+   ========================================= */
+
+@media (min-width: 769px) {
+    html,
+    body {
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    .hero {
+        width: 100%;
+        height: 100vh;
+        height: 100svh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .hero-content {
+        flex: 1;
+        height: auto;
+        min-height: 0;
+    }
+
+    .hero-footer {
+        margin-top: auto;
+        transform: none;
+    }
+
+    /* Inner pages fit one screen too, so the footer sits at the same
+       height as on the homepage instead of being pushed down. */
+    .work-page {
+        height: 100vh;
+        height: 100svh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .work-page > main {
+        min-height: 0;
+    }
+
+    .work-page .work {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+
+    /* About is a long page, so it scrolls normally. */
+    html:has(.site-footer),
+    html:has(.site-footer) body {
+        height: auto;
+        overflow: visible;
+    }
+
+    .work-page.about-page,
+    .work-page.case-page,
+    .work-page.play-page {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+}
+
+
+/* =========================================
+   PAGE TRANSITION (page-transition.js)
+   ========================================= */
+
+/* Color panel that grows out of the clicked word. */
+.page-transition-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    will-change: clip-path;
+}
+
+/* While the page is zooming away, anything else pinned to the window gets
+   carried along by the zoom, so hide it for the moment. */
+html.page-leaving .scroll-top {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease;
+}
+
+/* Arriving page starts covered in the same color, then fades in. */
+html.page-arriving body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--arrive-color);
+    pointer-events: none;
+    transition: opacity 700ms cubic-bezier(0.33, 0, 0.2, 1) 60ms;
+}
+
+html.page-arrived body::after {
+    opacity: 0;
+}
+
+
+/* =========================================
+   CASE STUDY PAGE (project.html)
+   ========================================= */
+
+/* Rail on the left, case study on the right, both inside the same
+   centred column the About page uses. */
+.case {
+    display: grid;
+    grid-template-columns: 215px minmax(0, 1fr);
+    gap: clamp(28px, 4.5vw, 80px);
+    width: 100%;
+    max-width: 1120px;
+    margin-right: auto;
+    margin-left: auto;
+    padding: 46px 0 96px;
+}
+
+/* The rail follows you down the page. */
+.case-rail {
+    position: sticky;
+    top: 48px;
+    align-self: start;
+}
+
+.case-body {
+    min-width: 0;
+}
+
+.case-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 34px;
+    color: var(--secondary-text);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.case-back:hover,
+.case-back:focus-visible {
+    color: var(--orange);
+    gap: 13px;
+}
+
+.case-back:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+
+/* Each numbered section. One spacing scale runs through everything below:
+   --gap-block sits between a paragraph and the block that follows it, and
+   --gap-sub opens up before a sub-heading. Change them here and the whole
+   page re-spaces together.
+
+   scroll-margin-top keeps the heading clear of the top of the window when
+   the rail scrolls you here. */
+.case-section {
+    --gap-block: 26px;
+    --gap-sub: 50px;
+
+    padding-bottom: clamp(56px, 5.5vw, 78px);
+    scroll-margin-top: 110px;
+}
+
+/* A hairline between sections, so the seven read as seven */
+.case-section + .case-section {
+    border-top: 1px solid var(--divider);
+    padding-top: clamp(56px, 5.5vw, 78px);
+}
+
+.case-section:last-child {
+    padding-bottom: 0;
+}
+
+.case-eyebrow {
+    margin: 0 0 14px;
+    color: var(--orange);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.case-section h1 {
+    margin: 0 0 18px;
+    color: #1C2628;
+    font-size: clamp(32px, 4vw, 50px);
+    font-weight: 600;
+    letter-spacing: -0.8px;
+    line-height: 1.1;
+}
+
+.case-section h2 {
+    margin: 0 0 18px;
+    color: #1C2628;
+    font-size: clamp(21px, 2.1vw, 29px);
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    line-height: 1.25;
+}
+
+.case-section h3 {
+    margin: 0 0 8px;
+    color: #1C2628;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.case-section p {
+    margin: 0 0 16px;
+    max-width: 62ch;
+    color: var(--secondary-text);
+    font-size: clamp(14.5px, 1.1vw, 16px);
+    line-height: 1.8;
+}
+
+.case-section .case-lead {
+    max-width: 58ch;
+    color: var(--primary);
+    font-size: clamp(16px, 1.4vw, 19px);
+    line-height: 1.65;
+}
+
+/* Bulleted findings and features */
+.case-list {
+    margin: var(--gap-block) 0 0;
+    padding: 0;
+    list-style: none;
+    max-width: 62ch;
+}
+
+.case-list li {
+    position: relative;
+    padding-left: 22px;
+    margin-bottom: 13px;
+    color: var(--secondary-text);
+    font-size: clamp(14.5px, 1.1vw, 16px);
+    line-height: 1.75;
+}
+
+.case-list li::before {
+    content: "";
+    position: absolute;
+    top: 0.68em;
+    left: 2px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--orange);
+}
+
+.case-list strong {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+/* Pull quote */
+.case-quote {
+    margin: var(--gap-block) 0 0;
+    padding: 18px 24px 18px 26px;
+    border-left: 3px solid var(--orange);
+    border-radius: 0 14px 14px 0;
+    background: linear-gradient(90deg, rgba(242, 131, 41, 0.10), rgba(242, 131, 41, 0));
+    max-width: 54ch;
+    color: var(--primary);
+    font-size: clamp(16px, 1.5vw, 20px);
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* Insight / opportunity / how-might-we cards */
+.case-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin-top: var(--gap-block);
+}
+
+.case-card {
+    padding: 22px 20px;
+    border: 1px solid var(--divider);
+    border-radius: 14px;
+    background: var(--secondary-bg);
+}
+
+.case-card p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+/* Images. The grey block is a placeholder — swap the inner <div> for an
+   <img src="assets/..." alt=""> and it keeps the same frame. */
+.case-figure {
+    margin: var(--gap-block) 0 0;
+}
+
+.case-figure__media,
+.case-figure img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+/* With a real picture in it, the frame stops imposing a crop: the box
+   takes the image's own proportions so the whole thing is visible. The
+   empty placeholder keeps its 16/10 so it still reads as a frame. */
+.case-figure__media:has(img) {
+    aspect-ratio: auto;
+    border: 0;
+    background: none;
+}
+
+.case-figure__media img {
+    height: auto;
+    aspect-ratio: auto;
+    border: 1px solid var(--divider);
+    object-fit: contain;
+}
+
+.case-figure__media {
+    border: 1px solid var(--divider);
+    background-image: var(--ph-icon), var(--ph-bg);
+    background-position: center, center;
+    background-size: 46px, cover;
+    background-repeat: no-repeat;
+}
+
+/* Research artifacts: real exports, shown at their own proportions rather
+   than cropped to the frame ratio the placeholders use. */
+.case-figure--art img {
+    aspect-ratio: auto;
+    height: auto;
+    border: 1px solid var(--divider);
+    background: #FFFFFF;
+    object-fit: contain;
+}
+
+/* A secondary artifact that only needs to be glanced at, e.g. a source
+   sheet whose data is already set out as a table on the page. */
+.case-figure--compact {
+    max-width: 430px;
+}
+
+.case-figure--cover .case-figure__media:has(img),
+.case-figure--wide .case-figure__media:has(img) {
+    aspect-ratio: auto;
+}
+
+.case-figure--cover .case-figure__media,
+.case-figure--cover img {
+    aspect-ratio: 16 / 9;
+}
+
+.case-figure--wide .case-figure__media,
+.case-figure--wide img {
+    aspect-ratio: 16 / 8;
+}
+
+.case-figure figcaption {
+    margin-top: 11px;
+    color: var(--secondary-text);
+    font-size: 12.5px;
+    letter-spacing: 0.2px;
+    line-height: 1.5;
+}
+
+/* Two images side by side */
+.case-figure-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.case-figure-row {
+    margin-top: var(--gap-block);
+}
+
+.case-figure-row .case-figure {
+    margin-top: 0;
+}
+
+/* Role / timeline / tools */
+.case-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    /* The row gap has to clear a wrapped value above it — a four-line
+       course title sat straight on the label beneath at 2px. */
+    gap: 30px 28px;
+    align-items: start;
+    margin: var(--gap-sub) 0 0;
+    padding: 26px 0 0;
+    border-top: 1px solid var(--divider);
+}
+
+.case-meta__row dt {
+    margin: 0 0 6px;
+    color: var(--secondary-text);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.case-meta__row dd {
+    margin: 0;
+    color: var(--primary);
+    font-size: 14.5px;
+    font-weight: 500;
+    line-height: 1.55;
+}
+
+/* Prototype link */
+.case-section .case-actions {
+    margin-top: var(--gap-block);
+    margin-bottom: 0;
+}
+
+.case-button {
+    display: inline-flex;
+    align-items: center;
+    padding: 12px 26px;
+    border: 1px solid #1C2628;
+    border-radius: 50px;
+    background: #222E30;
+    color: #FDFCFC;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.case-button:hover,
+.case-button:focus-visible {
+    background: #2E3C3F;
+    box-shadow: 0 10px 20px -10px rgba(34, 46, 48, 0.5);
+    transform: translateY(-2px);
+}
+
+/* Next project */
+.case-next {
+    margin-top: var(--gap-sub);
+    padding-top: 28px;
+    border-top: 1px solid var(--divider);
+}
+
+/* The list's label is also the way back to the work index, so it carries the
+   same arrow, size and hover as the link at the top of the page. The repeated
+   values are here only to outrank .case-next a, which styles the project rows
+   below it at display size. */
+.case-next .case-next__back {
+    margin-bottom: 9px;
+    gap: 8px;
+    color: var(--secondary-text);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+}
+
+.case-next .case-next__back:hover,
+.case-next .case-next__back:focus-visible {
+    gap: 13px;
+    color: var(--orange);
+}
+
+.case-next a {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--primary);
+    font-size: clamp(19px, 2vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    text-decoration: none;
+    transition: color 0.2s ease, gap 0.2s ease;
+}
+
+.case-next a:hover,
+.case-next a:focus-visible {
+    color: var(--orange);
+    gap: 16px;
+}
+
+/* Every case study, in order, at the foot of each one — so a reader can
+   go anywhere rather than only forward. */
+.case-jump {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.case-jump__item + .case-jump__item {
+    border-top: 1px solid var(--divider);
+}
+
+.case-next .case-jump a,
+.case-jump__current {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: baseline;
+    gap: 18px;
+    padding: 17px 2px;
+    font-size: clamp(18px, 1.8vw, 24px);
+    font-weight: 600;
+    letter-spacing: -0.3px;
+    text-decoration: none;
+}
+
+.case-next .case-jump a {
+    color: var(--primary);
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+/* Each row takes the colour of the project it leads to, set per link as
+   --jump-color. Not the wipe colour: GolfFinderUW's is a pale grey that
+   would be unreadable as text, so it carries a fairway green instead. */
+.case-next .case-jump a:hover,
+.case-next .case-jump a:focus-visible {
+    padding-left: 12px;
+    gap: 18px;
+    color: var(--jump-color, var(--orange));
+}
+
+/* the number and arrow follow the name, a beat later */
+.case-next .case-jump a .case-jump__num,
+.case-next .case-jump a .case-jump__go {
+    transition: color 0.2s ease 0.04s;
+}
+
+.case-next .case-jump a:hover .case-jump__num,
+.case-next .case-jump a:focus-visible .case-jump__num,
+.case-next .case-jump a:hover .case-jump__go,
+.case-next .case-jump a:focus-visible .case-jump__go {
+    color: var(--jump-color, var(--orange));
+}
+
+.case-jump__num {
+    color: var(--secondary-text);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The 1fr column: min-width 0 so a long name wraps instead of pushing
+   the arrow off the row, and justify-self so the span hugs the word
+   instead of stretching the whole column. That width is what the page
+   transition measures to place its circle — stretched, the circle
+   started from the empty space beside the word. */
+.case-jump__name {
+    min-width: 0;
+    justify-self: start;
+}
+
+.case-jump__go {
+    font-size: 0.82em;
+}
+
+/* the page you are already on: same row, no link */
+.case-jump__current {
+    color: var(--secondary-text);
+    cursor: default;
+}
+
+.case-jump__here {
+    color: var(--secondary-text);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    opacity: 0.8;
+}
+
+@media (max-width: 560px) {
+    .case-next .case-jump a,
+    .case-jump__current {
+        gap: 12px;
+        font-size: 18px;
+    }
+
+    .case-jump__here {
+        font-size: 9px;
+    }
+}
+
+
+/* ---- Dubble cover ----
+   The wordmark follows the UW lettermark: purple letters carrying a thick
+   gold outline. paint-order puts the stroke behind the fill, so the gold
+   sits outside the letterforms instead of eating into them.
+
+   The chain links interlock by drawing the upright link twice: once in the
+   field colour at a wider stroke, which knocks a gap out of the flat link
+   beneath it, then again in its own colour on top. That means the colours
+   here are opaque rather than faded with opacity, since a see-through
+   knockout would not hide anything. ---- */
+
+.case-figure--cover .dubble-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+}
+
+.dubble-cover__field {
+    fill: #2E1B52;
+}
+
+.dubble-cover__link {
+    fill: none;
+    stroke: #3D2B70;
+    stroke-width: 17;
+}
+
+.dubble-cover__link--gold {
+    stroke: #93803F;
+}
+
+.dubble-cover__knockout {
+    fill: none;
+    stroke: #2E1B52;
+    stroke-width: 31;
+}
+
+.dubble-cover__word {
+    fill: var(--uw-purple);
+    stroke: var(--uw-gold);
+    stroke-width: 26;
+    stroke-linejoin: round;
+    paint-order: stroke;
+    font-family: "Manrope", "Inter", system-ui, sans-serif;
+    font-size: 268px;
+    font-weight: 700;
+    letter-spacing: -9px;
+}
+
+/* ---- Future Compass cover ----
+   A compass rose for direction and a dotted path for pace: the two halves
+   of what the concept is about. ---- */
+
+.case-figure--cover .fc-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 16px;
+}
+
+.fc-cover__ring {
+    fill: none;
+    stroke: #2E5E66;
+    stroke-width: 2;
+}
+
+.fc-cover__ticks line {
+    stroke: #2E5E66;
+    stroke-width: 2.5;
+}
+
+.fc-cover__ticks .fc-cover__tick--long {
+    stroke: #57A79C;
+    stroke-width: 3.5;
+}
+
+.fc-cover__needle {
+    fill: #1C4049;
+}
+
+.fc-cover__needle--live {
+    fill: #8CE7DB;
+}
+
+.fc-cover__hub,
+.fc-cover__node circle {
+    fill: #0A1E25;
+    stroke: #8CE7DB;
+    stroke-width: 4;
+}
+
+.fc-cover__path {
+    fill: none;
+    stroke: #8CE7DB;
+    stroke-width: 4;
+    stroke-dasharray: 2 18;
+    stroke-linecap: round;
+    opacity: 0.75;
+}
+
+.fc-cover__word {
+    fill: #FDFCFC;
+    font-family: "Manrope", "Inter", system-ui, sans-serif;
+    font-size: 118px;
+    font-weight: 700;
+    letter-spacing: -3px;
+}
+
+.fc-cover__rule {
+    fill: #8CE7DB;
+}
+
+/* ---- Statement: a single line that carries the section ---- */
+
+.case-section .case-statement {
+    margin: var(--gap-sub) 0 0;
+    padding: 24px 0 0;
+    border-top: 2px solid var(--orange);
+    max-width: 30ch;
+    color: var(--primary);
+    font-size: clamp(19px, 2vw, 26px);
+    font-weight: 600;
+    letter-spacing: -0.4px;
+    line-height: 1.35;
+}
+
+/* ---- Statistics with their sources ---- */
+
+.case-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 22px 28px;
+    margin: var(--gap-block) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.case-stats li {
+    padding-top: 18px;
+    border-top: 2px solid var(--orange);
+}
+
+.case-section .case-stats__figure {
+    margin: 0 0 6px;
+    color: var(--primary);
+    font-size: clamp(38px, 4vw, 52px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+.case-section .case-stats__claim {
+    margin: 0 0 10px;
+    max-width: none;
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.case-section .case-stats__source {
+    margin: 0;
+    font-size: 11.5px;
+    letter-spacing: 0.2px;
+}
+
+.case-stats__source a {
+    color: var(--secondary-text);
+    text-decoration: underline;
+    text-decoration-color: rgba(68, 87, 91, 0.35);
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+.case-stats__source a:hover,
+.case-stats__source a:focus-visible {
+    color: var(--orange);
+    text-decoration-color: currentColor;
+}
+
+/* ---- Stages: how a problem or a concept moved ---- */
+
+.case-stages {
+    display: grid;
+    gap: 2px;
+    margin: var(--gap-block) 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+}
+
+.case-stage {
+    position: relative;
+    padding: 0 0 26px 30px;
+    border-left: 2px solid var(--divider);
+}
+
+.case-stage:last-child {
+    padding-bottom: 0;
+    border-left-color: transparent;
+}
+
+/* The dot that marks each step, and the arrow of travel between them */
+.case-stage::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: -8px;
+    width: 14px;
+    height: 14px;
+    border: 2px solid var(--orange);
+    border-radius: 50%;
+    background: var(--background);
+}
+
+.case-stage--final::before {
+    background: var(--orange);
+}
+
+.case-stage h4 {
+    margin-bottom: 8px;
+    font-size: clamp(16px, 1.5vw, 19px);
+}
+
+.case-section .case-stage__why {
+    margin: 12px 0 0;
+    padding: 12px 16px;
+    border-radius: 10px;
+    max-width: none;
+    background: var(--secondary-bg);
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+
+.case-stage__why strong {
+    color: var(--secondary-text);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 3px;
+}
+
+/* ---- Sub-headings inside a section ---- */
+
+.case-section .case-subhead {
+    position: relative;
+    margin: var(--gap-sub) 0 14px;
+    padding-left: 22px;
+    color: #1C2628;
+    font-size: clamp(16px, 1.3vw, 18px);
+    font-weight: 700;
+    letter-spacing: -0.1px;
+}
+
+/* Short orange rule that marks the start of each sub-section */
+.case-section .case-subhead::before {
+    content: "";
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 13px;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--orange);
+}
+
+.case-section h4 {
+    margin: 0 0 8px;
+    color: #1C2628;
+    font-size: 15.5px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Small uppercase label above a list or inside a block */
+.case-section .case-label {
+    margin: var(--gap-block) 0 9px;
+    color: var(--secondary-text);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.case-section .case-label--accent {
+    margin-top: 0;
+    color: var(--orange);
+}
+
+/* "Ongoing" / "In progress" pill, sitting next to a section number */
+.case-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: 10px;
+    padding: 4px 11px;
+    border: 1px solid var(--divider);
+    border-radius: 999px;
+    background: var(--background);
+    color: var(--secondary-text);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    vertical-align: 1px;
+}
+
+.case-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--orange);
+}
+
+/* A quieter aside, e.g. my own contribution to a team project */
+/* Inline code — filenames, fields and status codes in the GolfFinderUW
+   case study. Uses the same mono stack as the case tables. */
+.case-section code {
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(168, 199, 195, 0.22);
+    color: #29434A;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+}
+
+.case-section .case-note {
+    margin-top: var(--gap-block);
+    padding-top: 20px;
+    border-top: 1px solid var(--divider);
+    max-width: 70ch;
+    font-size: 13.5px;
+    line-height: 1.7;
+}
+
+/* A caveat placed before the content it qualifies */
+.case-section .case-note--top {
+    margin-top: var(--gap-block);
+    padding: 16px 20px;
+    border-top: 0;
+    border-left: 2px solid var(--accent);
+    border-radius: 4px 12px 12px 4px;
+    background: var(--secondary-bg);
+}
+
+/* One audience profile spanning the column, rather than a grid of people */
+.case-person--wide {
+    margin-top: var(--gap-block);
+}
+
+.case-section .case-person--wide p {
+    max-width: none;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.case-section .case-person--wide .case-label {
+    margin: 16px 0 6px;
+}
+
+/* The row the landscape table is really about */
+.case-table__highlight th,
+.case-table__highlight td {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.case-table__highlight {
+    background: linear-gradient(90deg, rgba(242, 131, 41, 0.1), rgba(242, 131, 41, 0));
+}
+
+/* Outlined icon at the top of a challenge card */
+.case-card__icon {
+    display: block;
+    width: 26px;
+    height: 26px;
+    margin-bottom: 14px;
+    color: var(--orange);
+}
+
+/* ---- Chip list (research topics) ---- */
+
+.case-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.case-tags li {
+    padding: 7px 14px;
+    border: 1px solid var(--divider);
+    border-radius: 999px;
+    background: var(--background);
+    color: var(--secondary-text);
+    font-size: 12.5px;
+    line-height: 1.3;
+}
+
+/* ---- Participant summaries ---- */
+
+.case-people {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 18px;
+    margin-top: var(--gap-block);
+}
+
+.case-person {
+    padding: 22px 22px 20px;
+    border: 1px solid var(--divider);
+    border-radius: 14px;
+    background: #FFFFFF;
+}
+
+.case-person .case-person__tag {
+    margin: 0 0 10px;
+    color: var(--orange);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.case-person h4 {
+    font-size: 14.5px;
+}
+
+.case-person ul {
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.case-person li {
+    position: relative;
+    margin-bottom: 8px;
+    padding-left: 15px;
+    color: var(--secondary-text);
+    font-size: 13.2px;
+    line-height: 1.6;
+}
+
+.case-person li:last-child {
+    margin-bottom: 0;
+}
+
+.case-person li::before {
+    content: "";
+    position: absolute;
+    top: 0.72em;
+    left: 0;
+    width: 6px;
+    height: 1px;
+    background: var(--orange);
+}
+
+/* ---- Research findings ---- */
+
+.case-findings {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+    margin: var(--gap-block) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.case-finding {
+    padding-left: 24px;
+    border-left: 2px solid rgba(242, 131, 41, 0.35);
+}
+
+.case-finding h4 {
+    margin-bottom: 10px;
+    font-size: clamp(16px, 1.45vw, 18.5px);
+}
+
+.case-section .case-takeaway {
+    margin: 16px 0 0;
+    padding: 14px 18px;
+    border-left: 2px solid var(--orange);
+    border-radius: 4px 12px 12px 4px;
+    max-width: none;
+    background: var(--secondary-bg);
+    color: var(--primary);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.case-takeaway strong {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--orange);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+/* Tighter bullets for evidence under a finding */
+.case-list--tight li {
+    margin-bottom: 9px;
+    font-size: 13.8px;
+    line-height: 1.65;
+}
+
+.case-list--tight li::before {
+    top: 0.62em;
+    width: 5px;
+    height: 5px;
+    background: var(--secondary-text);
+    opacity: 0.45;
+}
+
+/* ---- Insight blocks (rule on top, not a filled card) ---- */
+
+.case-insights {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+    gap: 10px 28px;
+    margin-top: var(--gap-block);
+}
+
+.case-insight {
+    padding: 18px 0 4px;
+    border-top: 2px solid var(--orange);
+}
+
+.case-insight p:last-child {
+    margin: 0;
+    max-width: none;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ---- Sketch sheets: two up, with the full scan a click away ---- */
+
+.case-sketches {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 22px;
+    margin-top: var(--gap-block);
+    align-items: start;
+}
+
+.case-sketches .case-figure {
+    margin: 0;
+}
+
+.case-sketches a,
+.case-figure--zoom a {
+    display: block;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border: 1px solid var(--divider);
+    border-radius: 14px;
+    background: #FFFFFF;
+    cursor: zoom-in;
+    overflow: hidden;
+}
+
+/* The sheets are different shapes, so they sit inside a shared frame rather
+   than setting their own heights and leaving the grid ragged. */
+.case-sketches img,
+.case-figure--zoom img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: 0;
+    object-fit: contain;
+    transition: transform 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+/* A full-width artifact sets its own height instead of filling a fixed frame,
+   so a wide scan is not letterboxed into a 4:3 box. */
+.case-figure--zoom a {
+    aspect-ratio: auto;
+}
+
+.case-figure--zoom img {
+    height: auto;
+}
+
+/* A figure that already sits well on the page, but whose detail — small type
+   in a screenshot, pencil on a scan — only resolves at full resolution. The
+   link wraps the image where it is, so the figure keeps its own size and
+   proportions and gains only the hint and the click. */
+.case-zoom {
+    display: block;
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+
+.case-zoom img {
+    transition: transform 0.4s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.case-sketches a::after,
+.case-figure--zoom a::after,
+.case-zoom::after {
+    content: "View full size";
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgba(28, 38, 40, 0.85);
+    color: #FDFCFC;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.case-sketches a:focus-visible,
+.case-figure--zoom a:focus-visible,
+.case-zoom:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* On a mouse the hint stays out of the way until you need it */
+@media (hover: hover) and (pointer: fine) {
+    .case-sketches a::after,
+    .case-figure--zoom a::after,
+    .case-zoom::after {
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .case-sketches a:hover::after,
+    .case-sketches a:focus-visible::after,
+    .case-figure--zoom a:hover::after,
+    .case-figure--zoom a:focus-visible::after,
+    .case-zoom:hover::after,
+    .case-zoom:focus-visible::after {
+        opacity: 1;
+        transform: none;
+    }
+
+    .case-sketches a:hover img,
+    .case-figure--zoom a:hover img,
+    .case-zoom:hover img {
+        transform: scale(1.02);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .case-sketches img,
+    .case-sketches a:hover img,
+    .case-figure--zoom img,
+    .case-figure--zoom a:hover img,
+    .case-zoom img,
+    .case-zoom:hover img {
+        transform: none;
+        transition: none;
+    }
+}
+
+/* ---- Tables (journey stages, concept scores) ---- */
+
+.case-table {
+    width: 100%;
+    margin: var(--gap-block) 0 0;
+    border-collapse: collapse;
+    font-size: 13.4px;
+}
+
+.case-section .case-table caption {
+    margin: 0 0 10px;
+    text-align: left;
+}
+
+.case-table th,
+.case-table td {
+    padding: 13px 16px 13px 0;
+    border-bottom: 1px solid var(--divider);
+    text-align: left;
+    vertical-align: top;
+    line-height: 1.6;
+}
+
+.case-table thead th {
+    padding-top: 0;
+    border-bottom: 1px solid var(--secondary-text);
+    color: var(--secondary-text);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.case-table tbody th {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.case-table td {
+    color: var(--secondary-text);
+}
+
+.case-table tfoot th,
+.case-table tfoot td {
+    border-bottom: none;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.case-table--score tfoot td {
+    color: var(--orange);
+}
+
+/* Stage names stay on one column, descriptions get the room */
+.case-table--journey tbody th {
+    width: 19%;
+    padding-right: 20px;
+}
+
+/* Competitive landscape: short product names, roomy description column */
+.case-table--landscape tbody th {
+    width: 27%;
+    padding-right: 20px;
+}
+
+/* Scores read as numbers, centred under each concept */
+.case-table--score thead th:not(:first-child),
+.case-table--score td {
+    text-align: center;
+}
+
+.case-table--score tbody th,
+.case-table--score tfoot th {
+    width: 32%;
+}
+
+.case-table--score td {
+    font-variant-numeric: tabular-nums;
+}
+
+.case-table--score tfoot tr {
+    border-top: 1px solid var(--secondary-text);
+}
+
+/* ---- Concepts taken into evaluation ---- */
+
+.case-concepts {
+    margin: var(--gap-block) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.case-concept {
+    padding: 22px 0;
+    border-top: 1px solid var(--divider);
+}
+
+.case-concept:last-child {
+    border-bottom: 1px solid var(--divider);
+}
+
+.case-concept__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 10px;
+}
+
+.case-concept__head h4 {
+    margin: 0;
+    font-size: clamp(16px, 1.4vw, 18px);
+}
+
+.case-score-badge {
+    flex: none;
+    color: var(--primary);
+    font-size: 17px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.3px;
+}
+
+.case-score-badge span {
+    color: var(--secondary-text);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.case-section .case-concept__link {
+    margin: 10px 0 0;
+    color: var(--orange);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+/* ---- "Still to come" panel for the unfinished sections ---- */
+
+.case-pending {
+    margin-top: var(--gap-sub);
+    padding: 24px 26px 22px;
+    border: 1px dashed #C9D6D4;
+    border-radius: 16px;
+    background: rgba(220, 234, 232, 0.4);
+}
+
+.case-pending .case-label {
+    margin-top: 0;
+}
+
+.case-pending h4 {
+    margin-bottom: 16px;
+    color: var(--secondary-text);
+    font-size: 14.5px;
+    font-weight: 500;
+}
+
+.case-pending ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 7px 22px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.case-pending li {
+    position: relative;
+    padding-left: 15px;
+    color: var(--secondary-text);
+    font-size: 13.2px;
+    line-height: 1.55;
+}
+
+.case-pending li::before {
+    content: "";
+    position: absolute;
+    top: 0.65em;
+    left: 0;
+    width: 7px;
+    height: 1px;
+    background: #AEBFBD;
+}
+
+
+/* =========================================
+   LINE SIDEBAR (line-sidebar.js)
+   Without JS it stays a plain list of section links.
+   ========================================= */
+
+.line-sidebar {
+    --accent-color: #F28329;
+    --text-color: #6E8084;
+    --marker-color: #C3D0D1;
+    --marker-length: 46px;
+    --marker-gap: 0px;
+    --tick-scale: 0.5;
+    --max-shift: 18px;
+    --item-gap: 22px;
+    --font-size: 1rem;
+    --smoothing: 120ms;
+
+    position: relative;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.line-sidebar--markers {
+    padding-left: calc(var(--marker-length) + var(--marker-gap));
+}
+
+.line-sidebar__list {
+    margin: 0;
+    padding: 4px 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--item-gap);
+}
+
+/* --effect (0..1) is driven per item by a rAF lerp in JS, so every property
+   below reads the same continuously-animating value and stays in step,
+   with no CSS transitions to stagger. */
+.line-sidebar__item {
+    position: relative;
+}
+
+/* Widen the pointer target so items react a touch before the cursor arrives */
+.line-sidebar__item::before {
+    content: "";
+    position: absolute;
+    inset: -6px -40px -6px -48px;
+}
+
+/* Before the script runs (or if it never does) the rail is a plain,
+   readable list of links rather than default blue ones. */
+.line-sidebar__list a {
+    color: var(--text-color);
+    font-size: var(--font-size);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.line-sidebar__link {
+    position: relative;
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.line-sidebar__label {
+    position: relative;
+    display: inline-flex;
+    align-items: baseline;
+    font-size: var(--font-size);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--text-color);
+    color: color-mix(in srgb, var(--accent-color) calc(var(--effect, 0) * 100%), var(--text-color));
+    transform: translateX(calc(var(--effect, 0) * var(--max-shift)));
+}
+
+.line-sidebar__index {
+    margin-right: 0.6rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.8em;
+    opacity: calc(0.5 + var(--effect, 0) * 0.5);
+}
+
+/* The item you are reading stays a little heavier than the rest */
+.line-sidebar__item[aria-current="true"] .line-sidebar__text {
+    font-weight: 600;
+}
+
+.line-sidebar__marker {
+    position: absolute;
+    top: 50%;
+    left: calc(-1 * var(--marker-length) - var(--marker-gap));
+    height: 1px;
+    width: var(--marker-length);
+    background-color: var(--marker-color);
+    background-color: color-mix(in srgb, var(--accent-color) calc(var(--effect, 0) * 100%), var(--marker-color));
+    transform-origin: left center;
+    transform: translateY(-50%) scaleX(calc(0.7 + var(--effect, 0) * 0.5));
+}
+
+/* Short static tick centred in the gap between two items */
+.line-sidebar--markers .line-sidebar__item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + var(--item-gap) / 2);
+    left: calc(-1 * var(--marker-length) - var(--marker-gap));
+    height: 1px;
+    width: calc(var(--marker-length) * var(--tick-scale));
+    background-color: var(--marker-color);
+    opacity: 0.5;
+    transform: translateY(-50%);
+}
+
+/* When enabled, the in-between ticks grow with cursor proximity too */
+.line-sidebar--scale-tick .line-sidebar__item:not(:last-child)::after {
+    transform-origin: left center;
+    transform: translateY(-50%) scaleX(calc(0.7 + var(--effect, 0) * 0.6));
+}
+
+.line-sidebar__link:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+
+
+/* =========================================
+   BACK TO TOP (scroll-top.js)
+   ========================================= */
+
+.scroll-top {
+    position: fixed;
+    right: clamp(18px, 2.6vw, 34px);
+    bottom: clamp(18px, 2.6vw, 34px);
+    z-index: 60;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid rgba(34, 46, 48, 0.14);
+    border-radius: 50%;
+    background: #FFFFFF;
+    box-shadow: 0 2px 4px rgba(34, 46, 48, 0.08),
+                0 12px 24px -10px rgba(34, 46, 48, 0.28);
+    color: #1C2628;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(14px) scale(0.9);
+    transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+                background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.scroll-top.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+/* The arrow */
+.scroll-top::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    border-top: 1.8px solid currentColor;
+    border-right: 1.8px solid currentColor;
+    border-radius: 1.5px;
+    transform: translateY(1px) rotate(-45deg);
+    transition: transform 0.25s ease;
+}
+
+.scroll-top:hover,
+.scroll-top:focus-visible {
+    border-color: #1C2628;
+    background: #222E30;
+    color: #FDFCFC;
+}
+
+.scroll-top:hover::before,
+.scroll-top:focus-visible::before {
+    transform: translateY(-1px) rotate(-45deg);
+}
+
+.scroll-top:focus-visible {
+    outline: 2px solid #222E30;
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-top {
+        transition: opacity 0.2s ease;
+        transform: none;
+    }
+
+    .scroll-top.is-visible {
+        transform: none;
+    }
+}
+
+
+/* =========================================
+   CASE STUDY — SMALLER SCREENS
+   ========================================= */
+
+@media (max-width: 1024px) {
+    .case {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        padding: 36px 0 80px;
+    }
+
+    /* The numbers already sit above each section, so the rail can go. */
+    .case-rail {
+        display: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .case {
+        padding: 28px 0 64px;
+    }
+
+    .case-section {
+        padding-bottom: 60px;
+        scroll-margin-top: 80px;
+    }
+
+    .case-figure-row,
+    .case-sketches {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .case-section {
+        --gap-block: 22px;
+        --gap-sub: 38px;
+    }
+
+    .case-section .case-subhead {
+        margin-top: 36px;
+    }
+
+    /* Tables stack: each row becomes a labelled block */
+    .case-table,
+    .case-table tbody,
+    .case-table tfoot,
+    .case-table tr,
+    .case-table th,
+    .case-table td {
+        display: block;
+        width: auto;
+    }
+
+    .case-table thead {
+        display: none;
+    }
+
+    .case-table tbody tr,
+    .case-table tfoot tr {
+        padding: 16px 0;
+        border-bottom: 1px solid var(--divider);
+    }
+
+    .case-table tbody tr:last-child {
+        border-bottom: none;
+    }
+
+    .case-table tbody th,
+    .case-table tfoot th {
+        width: auto;
+        padding: 0 0 10px;
+        border-bottom: none;
+        font-size: 14.5px;
+    }
+
+    .case-table td {
+        padding: 0 0 12px;
+        border-bottom: none;
+        text-align: left;
+    }
+
+    .case-table tr td:last-child {
+        padding-bottom: 0;
+    }
+
+    .case-table td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 3px;
+        color: var(--secondary-text);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.3px;
+        text-transform: uppercase;
+        opacity: 0.75;
+    }
+
+    .case-table--score td,
+    .case-table--score thead th:not(:first-child) {
+        text-align: left;
+    }
+
+    .case-concept__head {
+        gap: 12px;
+    }
+
+    .case-pending {
+        padding: 20px 20px 18px;
+    }
+
+    .scroll-top {
+        width: 44px;
+        height: 44px;
+    }
+}

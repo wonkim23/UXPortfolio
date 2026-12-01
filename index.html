@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Won Kim | UX Designer</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="page-transition.js"></script>
+</head>
+
+<body>
+    <section class="hero" id="home">
+        <header class="hero-header">
+        </header>
+
+        <div class="header-divider"></div>
+
+        <main class="hero-content">
+            <div class="hero-text">
+                <p class="greeting">Hi, I'm Won</p>
+
+                <h1>I design<br>to connect</h1>
+
+                <p class="subtitle">
+                    Observing human needs to create easy,
+                    intuitive, and enjoyable experiences.
+                </p>
+
+                <div class="hero-caption">
+                    <span class="caption-line"></span>
+                    <p>HUMAN NEEDS. MEANINGFUL CONNECTIONS.</p>
+                </div>
+            </div>
+
+            <div class="magnifier">
+                <img
+                    src="assets/magnifying-glass-base.svg"
+                    alt="Magnifying glass illustration"
+                    class="magnifier-image"
+                >
+
+                <!-- Invisible links sit directly over the words in the SVG. -->
+                <a href="about.html" data-transition-color="#F7DBB8" class="magnifier-link about-link" aria-label="About"></a>
+                <a href="work.html" data-transition-color="#FF8F3C" class="magnifier-link work-link" aria-label="Work"></a>
+                <a href="contact.html" data-transition-color="#8CE7DB" class="magnifier-link play-link" aria-label="Play"></a>
+
+                <!-- Each word is its own layer so it can pop up on hover. -->
+                <img src="assets/word-about.svg" alt="" class="magnifier-word word-about" aria-hidden="true">
+                <img src="assets/word-work.svg" alt="" class="magnifier-word word-work" aria-hidden="true">
+                <img src="assets/word-play.svg" alt="" class="magnifier-word word-play" aria-hidden="true">
+            </div>
+        </main>
+
+        <footer class="hero-footer">
+            <div class="footer-line"></div>
+            <p>@WON KIM</p>
+        </footer>
+    </section>
+</body>
+</html>

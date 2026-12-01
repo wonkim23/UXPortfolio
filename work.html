@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work | Won Kim</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="page-transition.js"></script>
+    <script src="rubber-nav.js" defer></script>
+</head>
+
+<body>
+
+    <section class="work-page">
+
+        <header class="work-header">
+
+            <!-- Main nav (rubber-nav.js). WON goes home. -->
+            <nav class="rubber-nav" aria-label="Main">
+                <a class="rubber-nav__item rubber-nav__item--home" href="index.html" data-color="#FDFCFC" data-ink="#1C2628" data-transition-to="#FDFCFC">WON</a>
+                <a class="rubber-nav__item" href="about.html" data-color="#F7DBB8" data-ink="#1C2628" data-transition-to="#F7DBB8">about</a>
+                <a class="rubber-nav__item" href="work.html" aria-current="page" data-color="#FF8F3C" data-ink="#1C2628" data-transition-to="#FF8F3C">work</a>
+                <a class="rubber-nav__item" href="contact.html" data-color="#8CE7DB" data-ink="#1C2628" data-transition-to="#8CE7DB">play</a>
+                <div class="rubber-nav__thumb" aria-hidden="true">
+                    <span class="rubber-nav__item rubber-nav__item--home rubber-nav__copy">WON</span>
+                    <span class="rubber-nav__item rubber-nav__copy">about</span>
+                    <span class="rubber-nav__item rubber-nav__copy">work</span>
+                    <span class="rubber-nav__item rubber-nav__copy">play</span>
+                </div>
+            </nav>
+        </header>
+
+        <div class="header-divider"></div>
+
+        <main class="work">
+
+            <!--
+                Bouncing project cards. Add a project by copying one <a> block.
+                Replace href="#" with the case study page. To use a cover
+                image, add <img src="assets/..." alt=""> as the first child.
+            -->
+            <div
+                class="bounce-cards project-cards"
+                data-card-size="420"
+                data-spread="340"
+                data-rotation="7"
+                data-push-distance="120"
+                data-hover-scale="1.06"
+                data-bounciness="0.6"
+                data-animation-delay="0.3"
+                data-animation-stagger="0.1"
+            >
+
+                <a href="project.html" class="bounce-cards__card project-card project-one" data-transition-color="#2E1B52">
+                    <span class="project-status">Ongoing project</span>
+                    <!-- Same cover art as the case study, minus the wordmark: the card
+                         prints the name itself just below. Styles live in style.css. -->
+                    <svg class="dubble-cover project-card__art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                        <defs>
+                            <radialGradient id="cardVignette" cx="0.5" cy="0.52" r="0.68">
+                                <stop offset="0" stop-color="#190E2E" stop-opacity="0.5"/>
+                                <stop offset="0.7" stop-color="#190E2E" stop-opacity="0.08"/>
+                                <stop offset="1" stop-color="#190E2E" stop-opacity="0.36"/>
+                            </radialGradient>
+                            <pattern id="cardChain" width="216" height="430" patternUnits="userSpaceOnUse">
+                                <rect class="dubble-cover__link" x="0" y="36" width="184" height="88" rx="44"/>
+                                <g class="dubble-cover__knockout">
+                                    <rect x="156" y="0" width="88" height="160" rx="44"/>
+                                    <rect x="-60" y="0" width="88" height="160" rx="44"/>
+                                </g>
+                                <g class="dubble-cover__link">
+                                    <rect x="156" y="0" width="88" height="160" rx="44"/>
+                                    <rect x="-60" y="0" width="88" height="160" rx="44"/>
+                                </g>
+                            </pattern>
+                        </defs>
+
+                        <rect class="dubble-cover__field" width="1600" height="900"/>
+
+                        <g transform="rotate(-20 800 450)">
+                            <rect x="-900" y="-900" width="3400" height="2700" fill="url(#cardChain)"/>
+                            <g transform="translate(648 430)">
+                                <g class="dubble-cover__link dubble-cover__link--gold">
+                                    <rect x="0" y="36" width="184" height="88" rx="44"/>
+                                    <rect x="216" y="36" width="184" height="88" rx="44"/>
+                                    <rect x="432" y="36" width="184" height="88" rx="44"/>
+                                </g>
+                                <g class="dubble-cover__knockout">
+                                    <rect x="156" y="0" width="88" height="160" rx="44"/>
+                                    <rect x="372" y="0" width="88" height="160" rx="44"/>
+                                </g>
+                                <g class="dubble-cover__link dubble-cover__link--gold">
+                                    <rect x="156" y="0" width="88" height="160" rx="44"/>
+                                    <rect x="372" y="0" width="88" height="160" rx="44"/>
+                                </g>
+                            </g>
+                        </g>
+
+                        <rect width="1600" height="900" fill="url(#cardVignette)"/>
+                    </svg>
+                    <div class="project-card__text">
+                        <p class="project-category">UX RESEARCH · UX DESIGN</p>
+                        <h2>Dubble</h2>
+                        <p class="project-summary">How UW students meet people and build meaningful connections on campus.</p>
+                    </div>
+                </a>
+
+                <a href="project-two.html" class="bounce-cards__card project-card project-two" data-transition-color="#15323A">
+                    <!-- Same cover art as the case study, minus the wordmark. -->
+                    <svg class="fc-cover project-card__art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                        <!-- One flat field. The gradient and centre glow that used to sit
+                             here shifted tone down the card, which read as an off colour
+                             behind the rose; this is the tone the art had where the outer
+                             ring begins. -->
+                        <rect width="1600" height="900" fill="#1C3C42"/>
+
+                        <g class="fc-cover__rose">
+                            <circle class="fc-cover__ring" cx="800" cy="400" r="250"/>
+                            <circle class="fc-cover__ring" cx="800" cy="400" r="196"/>
+                            <g class="fc-cover__ticks">
+                                <line class="fc-cover__tick--long" x1="800.0" y1="150.0" x2="800.0" y2="102.0"/>
+                                <line x1="832.6" y1="152.1" x2="835.5" y2="130.3"/>
+                                <line x1="864.7" y1="158.5" x2="870.4" y2="137.3"/>
+                                <line x1="895.7" y1="169.0" x2="904.1" y2="148.7"/>
+                                <line x1="925.0" y1="183.5" x2="936.0" y2="164.4"/>
+                                <line x1="952.2" y1="201.7" x2="965.6" y2="184.2"/>
+                                <line class="fc-cover__tick--long" x1="976.8" y1="223.2" x2="1010.7" y2="189.3"/>
+                                <line x1="998.3" y1="247.8" x2="1015.8" y2="234.4"/>
+                                <line x1="1016.5" y1="275.0" x2="1035.6" y2="264.0"/>
+                                <line x1="1031.0" y1="304.3" x2="1051.3" y2="295.9"/>
+                                <line x1="1041.5" y1="335.3" x2="1062.7" y2="329.6"/>
+                                <line x1="1047.9" y1="367.4" x2="1069.7" y2="364.5"/>
+                                <line class="fc-cover__tick--long" x1="1050.0" y1="400.0" x2="1098.0" y2="400.0"/>
+                                <line x1="1047.9" y1="432.6" x2="1069.7" y2="435.5"/>
+                                <line x1="1041.5" y1="464.7" x2="1062.7" y2="470.4"/>
+                                <line x1="1031.0" y1="495.7" x2="1051.3" y2="504.1"/>
+                                <line x1="1016.5" y1="525.0" x2="1035.6" y2="536.0"/>
+                                <line x1="998.3" y1="552.2" x2="1015.8" y2="565.6"/>
+                                <line class="fc-cover__tick--long" x1="976.8" y1="576.8" x2="1010.7" y2="610.7"/>
+                                <line x1="952.2" y1="598.3" x2="965.6" y2="615.8"/>
+                                <line x1="925.0" y1="616.5" x2="936.0" y2="635.6"/>
+                                <line x1="895.7" y1="631.0" x2="904.1" y2="651.3"/>
+                                <line x1="864.7" y1="641.5" x2="870.4" y2="662.7"/>
+                                <line x1="832.6" y1="647.9" x2="835.5" y2="669.7"/>
+                                <line class="fc-cover__tick--long" x1="800.0" y1="650.0" x2="800.0" y2="698.0"/>
+                                <line x1="767.4" y1="647.9" x2="764.5" y2="669.7"/>
+                                <line x1="735.3" y1="641.5" x2="729.6" y2="662.7"/>
+                                <line x1="704.3" y1="631.0" x2="695.9" y2="651.3"/>
+                                <line x1="675.0" y1="616.5" x2="664.0" y2="635.6"/>
+                                <line x1="647.8" y1="598.3" x2="634.4" y2="615.8"/>
+                                <line class="fc-cover__tick--long" x1="623.2" y1="576.8" x2="589.3" y2="610.7"/>
+                                <line x1="601.7" y1="552.2" x2="584.2" y2="565.6"/>
+                                <line x1="583.5" y1="525.0" x2="564.4" y2="536.0"/>
+                                <line x1="569.0" y1="495.7" x2="548.7" y2="504.1"/>
+                                <line x1="558.5" y1="464.7" x2="537.3" y2="470.4"/>
+                                <line x1="552.1" y1="432.6" x2="530.3" y2="435.5"/>
+                                <line class="fc-cover__tick--long" x1="550.0" y1="400.0" x2="502.0" y2="400.0"/>
+                                <line x1="552.1" y1="367.4" x2="530.3" y2="364.5"/>
+                                <line x1="558.5" y1="335.3" x2="537.3" y2="329.6"/>
+                                <line x1="569.0" y1="304.3" x2="548.7" y2="295.9"/>
+                                <line x1="583.5" y1="275.0" x2="564.4" y2="264.0"/>
+                                <line x1="601.7" y1="247.8" x2="584.2" y2="234.4"/>
+                                <line class="fc-cover__tick--long" x1="623.2" y1="223.2" x2="589.3" y2="189.3"/>
+                                <line x1="647.8" y1="201.7" x2="634.4" y2="184.2"/>
+                                <line x1="675.0" y1="183.5" x2="664.0" y2="164.4"/>
+                                <line x1="704.3" y1="169.0" x2="695.9" y2="148.7"/>
+                                <line x1="735.3" y1="158.5" x2="729.6" y2="137.3"/>
+                                <line x1="767.4" y1="152.1" x2="764.5" y2="130.3"/>
+                            </g>
+                            <g transform="rotate(38 800 400)">
+                                <path class="fc-cover__needle" d="M800 232 L838 400 L800 568 L762 400 Z"/>
+                                <path class="fc-cover__needle--live" d="M800 232 L838 400 L762 400 Z"/>
+                            </g>
+                            <circle class="fc-cover__hub" cx="800" cy="400" r="13"/>
+                        </g>
+
+                        <path class="fc-cover__path" d="M-40 760 C 280 752, 400 560, 800 400 C 1180 248, 1300 150, 1680 120"/>
+                        <g class="fc-cover__node">
+                            <circle cx="208" cy="757" r="15"/>
+                            <circle cx="1402" cy="147" r="15"/>
+                        </g>
+                    </svg>
+                    <div class="project-card__text">
+                        <p class="project-category">PRODUCT STRATEGY · AI CONCEPT</p>
+                        <h2>Future Compass</h2>
+                        <p class="project-summary">Turning information overload into learning direction, in a 60-minute challenge.</p>
+                    </div>
+                </a>
+
+                <a href="project-three.html" class="bounce-cards__card project-card project-three" data-transition-color="#ECEEEE">
+                    <span class="project-status">Ongoing project</span>
+
+                    <!--
+                        Cover art. The card is square and this is sliced from a
+                        16:9 box, so only x 350–1250 is ever on screen — the
+                        whole scene is composed inside that window.
+                    -->
+                    <svg class="golf-cover project-card__art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+                        <defs>
+                            <linearGradient id="golfSky" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#8FB9CE"/>
+                                <stop offset="0.62" stop-color="#C3DCDF"/>
+                                <stop offset="1" stop-color="#E2EFE8"/>
+                            </linearGradient>
+                            <radialGradient id="golfSun" cx="0.72" cy="0.1" r="0.55">
+                                <stop offset="0" stop-color="#FFF4D8" stop-opacity="0.85"/>
+                                <stop offset="1" stop-color="#FFF4D8" stop-opacity="0"/>
+                            </radialGradient>
+                            <linearGradient id="golfFar" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#7FA85C"/>
+                                <stop offset="1" stop-color="#6B9450"/>
+                            </linearGradient>
+                            <linearGradient id="golfMid" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#5E8942"/>
+                                <stop offset="1" stop-color="#4C7231"/>
+                            </linearGradient>
+                            <linearGradient id="golfNear" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0" stop-color="#3C5E27"/>
+                                <stop offset="1" stop-color="#2A4A1E"/>
+                            </linearGradient>
+                            <radialGradient id="golfBall" cx="0.36" cy="0.3" r="0.82">
+                                <stop offset="0" stop-color="#FFFFFF"/>
+                                <stop offset="0.58" stop-color="#F4F6F1"/>
+                                <stop offset="1" stop-color="#C4D0C2"/>
+                            </radialGradient>
+                            <linearGradient id="golfTee" x1="0" y1="0" x2="1" y2="0">
+                                <stop offset="0" stop-color="#E8B75A"/>
+                                <stop offset="0.55" stop-color="#D49B36"/>
+                                <stop offset="1" stop-color="#A97521"/>
+                            </linearGradient>
+                            <pattern id="golfDimples" width="33" height="29" patternUnits="userSpaceOnUse">
+                                <circle cx="8.5" cy="7.5" r="6.2" fill="#4A5A46" opacity="0.085"/>
+                                <circle cx="25" cy="22" r="6.2" fill="#4A5A46" opacity="0.085"/>
+                            </pattern>
+                            <clipPath id="golfBallClip">
+                                <circle cx="782" cy="428" r="134"/>
+                            </clipPath>
+                        </defs>
+
+                        <rect width="1600" height="900" fill="url(#golfSky)"/>
+                        <rect width="1600" height="900" fill="url(#golfSun)"/>
+
+                        <!-- one small cloud, as in the tee-shot photo -->
+                        <g class="golf-cover__cloud">
+                            <ellipse cx="548" cy="132" rx="54" ry="20"/>
+                            <ellipse cx="592" cy="122" rx="38" ry="25"/>
+                            <ellipse cx="505" cy="137" rx="30" ry="14"/>
+                        </g>
+
+                        <!-- treeline on the far side of the course -->
+                        <path class="golf-cover__trees" d="M0 408 L34 372 L62 400 L104 344 L140 396 L178 368 L212 402 L250 330 L292 394 L330 362 L368 404 L404 348 L446 398 L486 374 L520 402 L560 336 L604 396 L642 366 L684 404 L724 342 L766 394 L802 372 L838 402 L878 332 L920 396 L958 364 L996 404 L1036 346 L1078 398 L1116 370 L1152 402 L1192 334 L1236 396 L1274 366 L1312 404 L1352 350 L1394 398 L1432 372 L1468 402 L1510 340 L1554 396 L1600 376 L1600 470 L0 470 Z"/>
+
+                        <!-- rolling fairway, three bands -->
+                        <path d="M0 448 C 196 398 352 470 548 452 C 760 432 880 390 1072 408 C 1268 426 1420 474 1600 440 L1600 900 L0 900 Z" fill="url(#golfFar)"/>
+                        <path d="M0 586 C 214 508 398 596 612 574 C 826 552 942 486 1148 512 C 1344 536 1456 596 1600 558 L1600 900 L0 900 Z" fill="url(#golfMid)"/>
+                        <path d="M0 742 C 236 648 452 758 694 724 C 926 692 1066 626 1278 662 C 1442 690 1512 740 1600 716 L1600 900 L0 900 Z" fill="url(#golfNear)"/>
+
+                        <!-- the pin, small and far off, from the second photo -->
+                        <g class="golf-cover__pin">
+                            <line class="golf-cover__pole" x1="1086" y1="300" x2="1086" y2="505"/>
+                            <path class="golf-cover__flag" d="M1086 306 C 1116 316 1134 330 1158 332 C 1136 344 1114 352 1086 358 Z"/>
+                            <ellipse class="golf-cover__cup" cx="1086" cy="508" rx="17" ry="6"/>
+                        </g>
+
+                        <!-- the ball, the thing the card is really about -->
+                        <g class="golf-cover__ball">
+                            <ellipse class="golf-cover__shadow" cx="812" cy="684" rx="146" ry="19"/>
+                            <path class="golf-cover__tee" d="M744 548 L820 548 L800 566 L794 672 L770 672 L764 566 Z" fill="url(#golfTee)"/>
+                            <circle cx="782" cy="428" r="134" fill="url(#golfBall)"/>
+                            <g clip-path="url(#golfBallClip)">
+                                <rect x="640" y="286" width="290" height="290" fill="url(#golfDimples)"/>
+                            </g>
+                            <circle class="golf-cover__rim" cx="782" cy="428" r="134"/>
+                            <ellipse class="golf-cover__gleam" cx="736" cy="378" rx="42" ry="30" transform="rotate(-28 736 378)"/>
+                        </g>
+
+                        <!-- mown stripes across the foreground, very faint -->
+                        <g class="golf-cover__stripes">
+                            <path d="M0 790 C 236 712 452 812 694 780 C 926 750 1066 690 1278 722 C 1442 748 1512 792 1600 770 L1600 806 C 1512 828 1442 784 1278 758 C 1066 726 926 786 694 816 C 452 848 236 748 0 826 Z"/>
+                            <path d="M0 862 C 236 790 452 884 694 854 C 926 826 1066 770 1278 800 C 1442 824 1512 864 1600 844 L1600 878 C 1512 898 1442 856 1278 832 C 1066 802 926 858 694 886 C 452 916 236 822 0 896 Z"/>
+                        </g>
+                    </svg>
+
+                    <div class="project-card__text">
+                        <p class="project-category">INTERACTION DESIGN · HCI PROGRAMMING</p>
+                        <h2>GolfFinderUW</h2>
+                        <p class="project-summary">Helping UW students find a golf partner, compare tee times, and check the weather before heading out.</p>
+                    </div>
+                </a>
+
+            </div>
+
+        </main>
+
+    </section>
+
+    <!-- Site footer. Replace the placeholder links (email, LinkedIn). -->
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__intro">
+                <h2>Thanks for looking a little closer.</h2>
+                <p>
+                    Every project here began with a small observation.<br>
+                    Let’s connect, share ideas, and keep exploring.
+                </p>
+                <p class="site-footer__copy">© Won Kim, 2026</p>
+            </div>
+
+            <nav class="site-footer__cols" aria-label="Footer">
+                <div class="site-footer__col">
+                    <h3>Contact</h3>
+                    <a href="mailto:wkwon12305@gmail.com">Email</a>
+                    <a href="https://www.linkedin.com/in/won-k-b5202040b" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+                <div class="site-footer__col">
+                    <h3>Navigation</h3>
+                    <a href="about.html" data-transition-color="#F7DBB8">About</a>
+                    <a href="work.html" data-transition-color="#FF8F3C">Work</a>
+                    <a href="contact.html" data-transition-color="#8CE7DB">Play</a>
+                    <!-- Put your resume at assets/resume.pdf (or change the link) -->
+                    <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+                </div>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="bounce-cards.js" defer></script>
+</body>
+</html>

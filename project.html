@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Dubble — ongoing HCDE team project (Fall 2026 – Winter 2027) -->
+    <title>Dubble | Won Kim</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script src="page-transition.js"></script>
+    <script src="rubber-nav.js" defer></script>
+</head>
+
+<body>
+
+    <section class="work-page case-page">
+
+        <!-- Navigation (same as every other page) -->
+        <header class="work-header">
+
+            <!-- Main nav (rubber-nav.js). WON goes home. -->
+            <nav class="rubber-nav" aria-label="Main">
+                <a class="rubber-nav__item rubber-nav__item--home" href="index.html" data-color="#FDFCFC" data-ink="#1C2628" data-transition-to="#FDFCFC">WON</a>
+                <a class="rubber-nav__item" href="about.html" data-color="#F7DBB8" data-ink="#1C2628" data-transition-to="#F7DBB8">about</a>
+                <a class="rubber-nav__item" href="work.html" aria-current="page" data-color="#FF8F3C" data-ink="#1C2628" data-transition-to="#FF8F3C">work</a>
+                <a class="rubber-nav__item" href="contact.html" data-color="#8CE7DB" data-ink="#1C2628" data-transition-to="#8CE7DB">play</a>
+                <div class="rubber-nav__thumb" aria-hidden="true">
+                    <span class="rubber-nav__item rubber-nav__item--home rubber-nav__copy">WON</span>
+                    <span class="rubber-nav__item rubber-nav__copy">about</span>
+                    <span class="rubber-nav__item rubber-nav__copy">work</span>
+                    <span class="rubber-nav__item rubber-nav__copy">play</span>
+                </div>
+            </nav>
+        </header>
+
+        <div class="header-divider"></div>
+
+        <main class="case">
+
+            <!--
+                Section rail (line-sidebar.js). To add or remove a section,
+                copy or delete an <li> here and the matching <section> below
+                — the link's href must match the section's id. The 01, 02, 03
+                numbers and the marker lines are added by the script.
+            -->
+            <aside class="case-rail">
+                <nav
+                    class="line-sidebar"
+                    data-line-sidebar
+                    aria-label="Case study sections"
+                    data-accent-color="#F28329"
+                    data-text-color="#6E8084"
+                    data-marker-color="#C3D0D1"
+                    data-proximity-radius="120"
+                    data-max-shift="18"
+                    data-falloff="smooth"
+                    data-marker-length="46"
+                    data-item-gap="22"
+                    data-font-size="1"
+                    data-smoothing="120"
+                    data-scroll-offset="110"
+                >
+                    <ul class="line-sidebar__list">
+                        <li class="line-sidebar__item"><a href="#overview">Overview</a></li>
+                        <li class="line-sidebar__item"><a href="#challenge">The challenge</a></li>
+                        <li class="line-sidebar__item"><a href="#research">Research</a></li>
+                        <li class="line-sidebar__item"><a href="#problem">Defining the problem</a></li>
+                        <li class="line-sidebar__item"><a href="#ideas">Exploring ideas</a></li>
+                        <li class="line-sidebar__item"><a href="#solution">The solution</a></li>
+                        <li class="line-sidebar__item"><a href="#reflection">Reflection</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <div class="case-body">
+
+                <a class="case-back" href="work.html" data-transition-color="#FF8F3C">
+                    <span aria-hidden="true">&larr;</span> All work
+                </a>
+
+                <!-- 01. Overview -->
+                <section class="case-section" id="overview">
+                    <p class="case-eyebrow">01 / Overview <span class="case-status">Ongoing</span></p>
+                    <h1 data-blur-text data-start="200" data-delay="80">Dubble</h1>
+                    <p class="case-lead" data-blur-text data-start="600" data-delay="25">
+                        Exploring how UW students build meaningful connections.
+                    </p>
+                    <p>
+                        Dubble is an ongoing HCDE team project exploring how University of Washington
+                        students meet new people, develop friendships, and build meaningful social
+                        connections on campus.
+                    </p>
+                    <p>
+                        Through student interviews and research synthesis, our team is investigating the
+                        barriers that make socializing difficult and the factors that help relationships
+                        develop naturally over time.
+                    </p>
+
+                    <!-- Cover wordmark, drawn inline so it picks up the page’s own type.
+                         Colours and weight live in style.css under DUBBLE COVER. -->
+                    <figure class="case-figure case-figure--cover" data-blur-in data-start="500">
+                        <svg class="dubble-cover" viewBox="0 0 1600 900" role="img" aria-labelledby="dubbleCoverTitle">
+                            <title id="dubbleCoverTitle">Dubble — the project wordmark in University of Washington purple and gold, over a background of interlocking chain links.</title>
+                            <defs>
+                                <radialGradient id="dubbleVignette" cx="0.5" cy="0.52" r="0.68">
+                                    <stop offset="0" stop-color="#190E2E" stop-opacity="0.6"/>
+                                    <stop offset="0.7" stop-color="#190E2E" stop-opacity="0.1"/>
+                                    <stop offset="1" stop-color="#190E2E" stop-opacity="0.38"/>
+                                </radialGradient>
+
+                                <!-- One chain row. The flat link sits inside the tile; the upright
+                                     one crosses the right edge, so it is drawn again 216 to the left
+                                     and the chain runs on without a seam. -->
+                                <pattern id="dubbleChain" width="216" height="430" patternUnits="userSpaceOnUse">
+                                    <rect class="dubble-cover__link" x="0" y="36" width="184" height="88" rx="44"/>
+                                    <g class="dubble-cover__knockout">
+                                        <rect x="156" y="0" width="88" height="160" rx="44"/>
+                                        <rect x="-60" y="0" width="88" height="160" rx="44"/>
+                                    </g>
+                                    <g class="dubble-cover__link">
+                                        <rect x="156" y="0" width="88" height="160" rx="44"/>
+                                        <rect x="-60" y="0" width="88" height="160" rx="44"/>
+                                    </g>
+                                </pattern>
+                            </defs>
+
+                            <rect class="dubble-cover__field" width="1600" height="900"/>
+
+                            <!-- Chain links: two things joined, which is the project in one image -->
+                            <g transform="rotate(-20 800 450)">
+                                <rect x="-900" y="-900" width="3400" height="2700" fill="url(#dubbleChain)"/>
+
+                                <!-- Three links of one row picked out in gold, sitting exactly on
+                                     the pattern so they read as the same chain. -->
+                                <g transform="translate(864 860)">
+                                    <g class="dubble-cover__link dubble-cover__link--gold">
+                                        <rect x="0" y="36" width="184" height="88" rx="44"/>
+                                        <rect x="216" y="36" width="184" height="88" rx="44"/>
+                                        <rect x="432" y="36" width="184" height="88" rx="44"/>
+                                    </g>
+                                    <g class="dubble-cover__knockout">
+                                        <rect x="156" y="0" width="88" height="160" rx="44"/>
+                                        <rect x="372" y="0" width="88" height="160" rx="44"/>
+                                    </g>
+                                    <g class="dubble-cover__link dubble-cover__link--gold">
+                                        <rect x="156" y="0" width="88" height="160" rx="44"/>
+                                        <rect x="372" y="0" width="88" height="160" rx="44"/>
+                                    </g>
+                                </g>
+                            </g>
+
+                            <rect width="1600" height="900" fill="url(#dubbleVignette)"/>
+
+                            <text class="dubble-cover__word" x="800" y="540" text-anchor="middle">Dubble</text>
+                        </svg>
+                        <figcaption>
+                            An ongoing HCDE team project at the University of Washington. Product
+                            visuals follow once the design direction is settled.
+                        </figcaption>
+                    </figure>
+
+                    <dl class="case-meta">
+                        <div class="case-meta__row">
+                            <dt>Project type</dt>
+                            <dd>Academic team project</dd>
+                        </div>
+                        <div class="case-meta__row">
+                            <dt>Course</dt>
+                            <dd>HCDE 302 — Foundations of Human Centered Design I, University of Washington</dd>
+                        </div>
+                        <div class="case-meta__row">
+                            <dt>Timeline</dt>
+                            <dd>Fall 2026 – Winter 2027 (ongoing)</dd>
+                        </div>
+                        <div class="case-meta__row">
+                            <dt>Role</dt>
+                            <dd>UX Research &amp; UX Design</dd>
+                        </div>
+                        <div class="case-meta__row">
+                            <dt>Team</dt>
+                            <dd>GTA-67</dd>
+                        </div>
+                        <div class="case-meta__row">
+                            <dt>Methods</dt>
+                            <dd>Semi-structured interviews, interview analysis, affinity mapping, journey mapping, concept evaluation</dd>
+                        </div>
+                        <div class="case-meta__row">
+                            <dt>Tools</dt>
+                            <dd>Figma, FigJam</dd>
+                        </div>
+                    </dl>
+
+                    <p class="case-note">
+                        This is a team project, and the research below is our shared work. My own
+                        contribution so far: I conducted the interview with P1, and I took part in the
+                        interview analysis and research synthesis with the rest of the team.
+                    </p>
+                </section>
+
+                <!-- 02. The challenge -->
+                <section class="case-section" id="challenge">
+                    <p class="case-eyebrow">02 / The challenge</p>
+                    <h2>Making connections isn’t always easy.</h2>
+                    <p>
+                        University life creates many opportunities to meet new people, from classes and
+                        group projects to student organizations and campus activities. However, meeting
+                        someone doesn’t always lead to a meaningful connection.
+                    </p>
+                    <p>
+                        For some students, starting conversations feels uncomfortable. Others struggle to
+                        find opportunities to meet people outside their existing social circles, or to
+                        maintain relationships when schedules don’t align.
+                    </p>
+                    <p>
+                        Our team wanted to understand what makes these experiences difficult, and what
+                        helps students move from casual interactions toward lasting friendships.
+                    </p>
+
+                    <blockquote class="case-quote">
+                        How might we help UW students build meaningful connections while reducing the
+                        pressure of meeting new people and initiating interactions that can develop into
+                        lasting relationships?
+                    </blockquote>
+
+                    <div class="case-cards">
+                        <div class="case-card">
+                            <svg class="case-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="2.8" y="4.2" width="18.4" height="12.4" rx="3.2"/>
+                                <path d="M8.4 16.6v3.4l4-3.4"/>
+                            </svg>
+                            <h3>Starting conversations</h3>
+                            <p>Approaching someone new can feel intimidating, especially without a natural reason to interact.</p>
+                        </div>
+                        <div class="case-card">
+                            <svg class="case-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="9.3" cy="12" r="6"/>
+                                <circle cx="14.7" cy="12" r="6"/>
+                            </svg>
+                            <h3>Finding common ground</h3>
+                            <p>Students may meet people through classes or campus activities but struggle to move beyond small talk.</p>
+                        </div>
+                        <div class="case-card">
+                            <svg class="case-card__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M4 12a8 8 0 0 1 13.4-5.9"/>
+                                <path d="M20 12a8 8 0 0 1-13.4 5.9"/>
+                                <path d="M17.4 2.9v3.3h-3.3"/>
+                                <path d="M6.6 21.1v-3.3h3.3"/>
+                            </svg>
+                            <h3>Maintaining connections</h3>
+                            <p>Even when an initial interaction goes well, different schedules and limited opportunities make it hard to reconnect.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 03. Research -->
+                <section class="case-section" id="research">
+                    <p class="case-eyebrow">03 / Research</p>
+                    <h2>Listening to students’ experiences.</h2>
+                    <p>
+                        Before exploring potential solutions, our team interviewed UW students to
+                        understand their experiences meeting new people and building friendships.
+                    </p>
+                    <p>
+                        We focused on their social experiences at UW, how they typically meet new people,
+                        what makes interactions comfortable, and what influences whether they want to
+                        maintain a connection.
+                    </p>
+
+                    <h3 class="case-subhead">How we ran the research</h3>
+                    <p>
+                        <strong>Method.</strong> Semi-structured interviews, transcribed and analyzed
+                        together as a team.
+                    </p>
+                    <p>
+                        <strong>Participants.</strong> Four currently enrolled UW students across
+                        different academic years and living situations. They appear here as P1–P4.
+                    </p>
+
+                    <p class="case-label">Topics we explored</p>
+                    <ul class="case-tags">
+                        <li>Adjusting to UW’s social environment</li>
+                        <li>Ways of meeting new people</li>
+                        <li>Comfortable social settings</li>
+                        <li>Interaction preferences</li>
+                        <li>Shared interests and common ground</li>
+                        <li>Starting and maintaining relationships</li>
+                        <li>Views on social and friend-making apps</li>
+                    </ul>
+
+                    <h3 class="case-subhead">Who we spoke with</h3>
+                    <div class="case-people">
+                        <div class="case-person">
+                            <p class="case-person__tag">P1</p>
+                            <h4>Third-year commuter</h4>
+                            <ul>
+                                <li>Had existing friends from high school.</li>
+                                <li>Primarily meets new people through classes and quiz sections.</li>
+                                <li>Prefers one-on-one conversations.</li>
+                                <li>Finds shared activities helpful when starting conversations.</li>
+                                <li>Described feeling lonely when friends had different majors and schedules.</li>
+                            </ul>
+                        </div>
+                        <div class="case-person">
+                            <p class="case-person__tag">P2</p>
+                            <h4>Student living near campus</h4>
+                            <ul>
+                                <li>Initially had limited social opportunities while living off campus.</li>
+                                <li>Met people through student organizations and online student groups.</li>
+                                <li>Values shared interests, personal goals, and meaningful conversations.</li>
+                                <li>Prefers planned social interactions and group gatherings.</li>
+                                <li>Emphasized trust, personal boundaries, and emotional sensitivity.</li>
+                            </ul>
+                        </div>
+                        <div class="case-person">
+                            <p class="case-person__tag">P3</p>
+                            <h4>Junior living off campus</h4>
+                            <ul>
+                                <li>Had difficulty finding opportunities to socialize outside class.</li>
+                                <li>Felt uncertain about fitting into existing social groups.</li>
+                                <li>Described the importance of repeated encounters and shared activities.</li>
+                                <li>Has found it hard to develop friendships beyond initial small talk.</li>
+                            </ul>
+                        </div>
+                        <div class="case-person">
+                            <p class="case-person__tag">P4</p>
+                            <h4>Fourth-year CSE student</h4>
+                            <ul>
+                                <li>Meets people through classes and group projects.</li>
+                                <li>Prefers one-on-one time, such as a walk or a cafe.</li>
+                                <li>Values specific or niche interests as conversation starters.</li>
+                                <li>Raised concerns about privacy and trust when using social apps.</li>
+                                <li>Questioned whether generic friend-making apps address the real motivation behind socializing.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3 class="case-subhead">Organizing what we heard</h3>
+                    <p>
+                        We moved every observation onto a shared FigJam board and regrouped the notes
+                        until the categories held. Five came out of the material:
+                    </p>
+                    <ul class="case-tags">
+                        <li>Emotion</li>
+                        <li>Social preference</li>
+                        <li>Social situation</li>
+                        <li>Building connection</li>
+                        <li>Needs of making friends</li>
+                    </ul>
+                    <figure class="case-figure case-figure--art case-figure--zoom">
+                        <a href="assets/dubble-affinity-map.png" target="_blank" rel="noopener">
+                            <img src="assets/dubble-affinity-map.png" loading="lazy" decoding="async"
+                                 alt="Affinity map with five labelled columns — Emotion, Social Preference, Social Situation, Building Connection, and Needs of Making Friends — each holding grouped sticky notes from the four interviews.">
+                        </a>
+                        <figcaption>
+                            Affinity map — observations from the four interviews, grouped into five
+                            categories on our team FigJam board.
+                        </figcaption>
+                    </figure>
+
+                    <h3 class="case-subhead">What we found</h3>
+                    <p>
+                        After reviewing the interviews and organizing recurring observations, we
+                        identified several patterns in how students approach social connections.
+                    </p>
+
+                    <ol class="case-findings">
+                        <li class="case-finding">
+                            <p class="case-label case-label--accent">Finding 01</p>
+                            <h4>Shared experiences create natural opportunities to connect.</h4>
+                            <p>
+                                Students often find it easier to interact when they have a reason to
+                                communicate — attending the same class, working on a group project,
+                                taking part in an activity, or sharing a specific interest.
+                            </p>
+                            <p class="case-label">From the interviews</p>
+                            <ul class="case-list case-list--tight">
+                                <li>P1 started a conversation with someone after a quiz section: they were walking the same direction and had both struggled with the same class.</li>
+                                <li>P2 met people through student organizations and shared interests.</li>
+                                <li>P4 met a friend through a shared class and had lunch together afterward.</li>
+                            </ul>
+                            <p class="case-takeaway">
+                                <strong>Takeaway</strong> A shared context can make a first interaction
+                                feel more natural than approaching someone without a clear reason.
+                            </p>
+                        </li>
+                        <li class="case-finding">
+                            <p class="case-label case-label--accent">Finding 02</p>
+                            <h4>Meeting someone doesn’t automatically lead to a lasting connection.</h4>
+                            <p>
+                                Initial interactions can stay limited to greetings and small talk.
+                                Students need opportunities to see each other again, discover common
+                                ground, and gradually become more comfortable.
+                            </p>
+                            <p class="case-label">From the interviews</p>
+                            <ul class="case-list case-list--tight">
+                                <li>P1 became closer to classmates because they shared several classes and could study together.</li>
+                                <li>P2 described planned interactions — meals, gaming, spending time together — as how friendships develop.</li>
+                                <li>P4 described how repeated encounters and similar schedules create openings for a relationship to grow.</li>
+                            </ul>
+                            <p class="case-takeaway">
+                                <strong>Takeaway</strong> Building a meaningful relationship usually takes
+                                more than a successful first conversation. Repeated interactions and
+                                shared experiences matter.
+                            </p>
+                        </li>
+                        <li class="case-finding">
+                            <p class="case-label case-label--accent">Finding 03</p>
+                            <h4>Social preferences and comfort levels differ between students.</h4>
+                            <p>
+                                Not everyone approaches socializing the same way. Some prefer one-on-one
+                                conversations, others enjoy group settings. Some are keen to meet new
+                                people, while others have limited time, established friend groups, or
+                                reservations about social apps.
+                            </p>
+                            <p class="case-label">From the interviews</p>
+                            <ul class="case-list case-list--tight">
+                                <li>P1 preferred one-on-one conversations because they leave more time to connect.</li>
+                                <li>P2 preferred planned group gatherings and meeting friends through existing circles.</li>
+                                <li>P4 preferred one-on-one activities and was wary of sharing personal information on unfamiliar apps.</li>
+                                <li>P3 described the difficulty of entering social groups where people already know one another.</li>
+                            </ul>
+                            <p class="case-takeaway">
+                                <strong>Takeaway</strong> A social experience should account for different
+                                comfort levels, motivations, and preferences rather than assuming everyone
+                                wants the same kind of interaction.
+                            </p>
+                        </li>
+                    </ol>
+
+                </section>
+
+                <!-- 04. Defining the problem -->
+                <section class="case-section" id="problem">
+                    <p class="case-eyebrow">04 / Defining the problem</p>
+                    <h2>Understanding what makes connections meaningful.</h2>
+                    <p>
+                        The interviews showed that students experience social connections differently.
+                        While some actively seek new friendships, others rely on existing routines, shared
+                        academic experiences, or familiar social circles.
+                    </p>
+                    <p>
+                        Rather than assuming students simply need more opportunities to meet people, we
+                        began examining what motivates them to connect, and what makes them comfortable
+                        continuing a relationship.
+                    </p>
+
+                    <h3 class="case-subhead">Key insights</h3>
+                    <div class="case-insights">
+                        <div class="case-insight">
+                            <p class="case-label case-label--accent">Insight 01</p>
+                            <h4>Context makes starting easier.</h4>
+                            <p>A shared reason to interact reduces the awkwardness of approaching someone new.</p>
+                        </div>
+                        <div class="case-insight">
+                            <p class="case-label case-label--accent">Insight 02</p>
+                            <h4>Repeated interactions help relationships develop.</h4>
+                            <p>Seeing someone again through classes, activities, or shared routines creates openings to move past small talk.</p>
+                        </div>
+                        <div class="case-insight">
+                            <p class="case-label case-label--accent">Insight 03</p>
+                            <h4>Meaningful connections are personal.</h4>
+                            <p>Shared interests help start conversations, but trust, comfort, boundaries, and genuine interest shape whether a friendship develops.</p>
+                        </div>
+                        <div class="case-insight">
+                            <p class="case-label case-label--accent">Insight 04</p>
+                            <h4>Not everyone wants the same social experience.</h4>
+                            <p>Students differ in their preferences, schedules, motivations, and willingness to use social apps at all.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="case-subhead">Where could we make a difference?</h3>
+                    <p>
+                        These are directions the research opens up — not features we have committed to.
+                    </p>
+                    <ul class="case-list">
+                        <li>Create more natural starting points for conversations.</li>
+                        <li>Help students discover specific shared interests and experiences.</li>
+                        <li>Support opportunities for continued interaction.</li>
+                        <li>Make social interactions feel comfortable, flexible, and trustworthy.</li>
+                    </ul>
+
+                    <h3 class="case-subhead">A student’s social journey at UW</h3>
+                    <p>
+                        To see how these pressures play out over time, we mapped the journey of a
+                        composite student, Ethan, built from what we heard across the interviews. The map
+                        follows his emotional highs and lows from his first weeks on campus through his
+                        third year, next to what he is doing and where he gets stuck.
+                    </p>
+
+                    <table class="case-table case-table--journey">
+                        <caption class="case-label">Ethan’s journey, stage by stage</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Stage</th>
+                                <th scope="col">Experience</th>
+                                <th scope="col">Feeling</th>
+                                <th scope="col">Pain point</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">First few weeks at UW</th>
+                                <td data-label="Experience">Adjusting to university life and focusing on academics. Mainly spends time with friends from high school who also attend UW.</td>
+                                <td data-label="Feeling">Excited about new college life, optimistic.</td>
+                                <td data-label="Pain point">Limited exposure to new social circles. Relies heavily on existing friendships.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">First month</th>
+                                <td data-label="Experience">Settles into a routine of classes and studying. Rarely takes part in clubs, RSOs, or social events.</td>
+                                <td data-label="Feeling">Curious, slightly nervous, cautious.</td>
+                                <td data-label="Pain point">Shy around unfamiliar people. Few low-pressure opportunities to connect.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Toward the end of the first year</th>
+                                <td data-label="Experience">Makes an effort to talk to classmates through shared classes, quiz sections, and activities. Some conversations develop naturally out of common experiences.</td>
+                                <td data-label="Feeling">Encouraged and hopeful; some interactions are starting to stick.</td>
+                                <td data-label="Pain point">Hard to start a conversation without a shared topic. Friendships stay mostly inside class.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Second year</th>
+                                <td data-label="Experience">Academic workload increases. Existing friendships become harder to maintain because schedules no longer align.</td>
+                                <td data-label="Feeling">Starts to feel lonely, frustrated, isolated.</td>
+                                <td data-label="Pain point">Lack of time, scheduling conflicts, and limited social opportunities make friendships hard to keep up.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Third year and beyond</th>
+                                <td data-label="Experience">Knows many classmates within his major but has few close friendships. Most relationships stay academic rather than personal. Commutes, and spends less time on campus.</td>
+                                <td data-label="Feeling">Neutral and somewhat disconnected; doesn’t feel he has made many lasting friends.</td>
+                                <td data-label="Pain point">New people rarely become meaningful friends, and he needs a way to change that.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <figure class="case-figure case-figure--art case-figure--zoom">
+                        <a href="assets/dubble-journey-map.png" target="_blank" rel="noopener">
+                            <img src="assets/dubble-journey-map.png" loading="lazy" decoding="async"
+                                 alt="User journey map titled Ethan’s social journey at UW through time. An emotion curve rises from neutral to happy in the first month, falls to unhappy in the second year, and recovers to neutral by the third year, with rows below for experience, feeling, and pain point at each stage.">
+                        </a>
+                        <figcaption>
+                            The journey map on our FigJam board. The curve tracks Ethan’s emotional high
+                            in the first month and the dip in his second year, when schedules stop lining up.
+                        </figcaption>
+                    </figure>
+
+                </section>
+
+                <!-- 05. Exploring ideas -->
+                <section class="case-section" id="ideas">
+                    <p class="case-eyebrow">05 / Exploring ideas <span class="case-status">In progress</span></p>
+                    <h2>Turning insights into possibilities.</h2>
+                    <p>
+                        With a better understanding of students’ social experiences, we started exploring
+                        how design could support more natural and meaningful interactions.
+                    </p>
+                    <p>
+                        We each sketched independently first, then compared sheets and narrowed to
+                        three concepts — each aimed at a different point where our research said
+                        students get stuck.
+                    </p>
+
+                    <h3 class="case-subhead">Six ideas each, sketched separately</h3>
+                    <p>
+                        Each of the four of us sketched six concepts on our own before comparing
+                        anything, so the first round would not collapse onto whoever spoke first.
+                        That gave us twenty-four sketches — and a lot of overlap, which turned out to
+                        be the useful part.
+                    </p>
+
+                    <!-- Each sheet links to the full-size scan, since the pencil is small here -->
+                    <div class="case-sketches">
+                        <figure class="case-figure case-figure--art">
+                            <a href="assets/dubble-sketches-1.jpg" target="_blank" rel="noopener">
+                                <img src="assets/dubble-sketches-1.jpg" loading="lazy" decoding="async"
+                                     alt="Three pages of pencil sketches showing six numbered concepts: interest-based matching, a study buddy finder, campus activity suggestions, conversation starter cards, a slow connection platform, and friendship circles.">
+                            </a>
+                            <figcaption>
+                                Sheet one — interest-based matching, study buddy finder, campus activity
+                                suggestions, conversation starter cards, a slow connection platform that
+                                moves from chat to a planned activity, and friendship circles.
+                            </figcaption>
+                        </figure>
+                        <figure class="case-figure case-figure--art">
+                            <a href="assets/dubble-sketches-2.jpg" target="_blank" rel="noopener">
+                                <img src="assets/dubble-sketches-2.jpg" loading="lazy" decoding="async"
+                                     alt="Two pages of pencil sketches labelled Sketch 1 to Sketch 6: UW email verification, interests matching, icebreaker prompts, a campus activity buddy list, a safe meetup check-in screen, and a post-meetup feedback screen.">
+                            </a>
+                            <figcaption>
+                                Sheet two — UW email verification, interests matching, icebreaker prompts,
+                                a campus activity buddy list, a safe meetup check-in that shares details
+                                with a close friend, and a post-meetup feedback screen.
+                            </figcaption>
+                        </figure>
+                        <figure class="case-figure case-figure--art">
+                            <a href="assets/dubble-sketches-3.jpg" target="_blank" rel="noopener">
+                                <img src="assets/dubble-sketches-3.jpg" loading="lazy" decoding="async"
+                                     alt="A page of six pencil sketches of a Dubble app: an interest and club picker, a list of activities with spots filled such as study at Odegaard two of five, a shared-interest group chat, an activity suggestion notification, a calendar for turning one meetup into a recurring group, and a discover screen with filters.">
+                            </a>
+                            <figcaption>
+                                Sheet three — the first sketches to carry the Dubble name: picking interests
+                                and clubs, activity rooms showing how many spots are filled, a shared-interest
+                                group chat, suggested events, recurring groups, and a discover filter. The
+                                note in the margin reframes it from “I need a friend” to “I want someone to
+                                do this activity with.”
+                            </figcaption>
+                        </figure>
+                        <figure class="case-figure case-figure--art">
+                            <a href="assets/dubble-sketches-4.jpg" target="_blank" rel="noopener">
+                                <img src="assets/dubble-sketches-4.jpg" loading="lazy" decoding="async"
+                                     alt="A page of six low-fidelity wireframes: Second Meet, where you privately mark classmates you would see again and only a mutual yes is revealed; Study Buddy with an end-of-quarter keep list; Between Classes, filtering open tables by gaps in your schedule; Tags and Secrets, where profile details unlock after three meetings; Next Quarter Overlap, comparing class schedules; and Tap to Connect.">
+                            </a>
+                            <figcaption>
+                                Sheet four — low-fidelity wireframes. Second Meet keeps your picks private
+                                until both people say yes, Between Classes filters by the gaps in your
+                                schedule, Tags and Secrets unlocks profile details after three meetings, and
+                                Next Quarter Overlap finds a class two people could take together.
+                            </figcaption>
+                        </figure>
+                    </div>
+
+                    <h3 class="case-subhead">Where our ideas overlapped</h3>
+                    <p>
+                        Laying the sheets side by side, the same few ideas kept reappearing in
+                        different handwriting.
+                    </p>
+                    <ul class="case-list">
+                        <li><strong>Match on interests, not appearance.</strong> On all four sheets — as hobby tags, club membership, or a profile you build from what you are into.</li>
+                        <li><strong>Give the meeting a reason to exist.</strong> Also on all four — study partners, IMA workouts, campus events, open tables between classes.</li>
+                        <li><strong>Help with the first sentence.</strong> On three sheets, as icebreaker cards, prompt lists, or conversation starters inside a group chat.</li>
+                        <li><strong>Make the second meeting happen.</strong> On all four, and the one we had least language for: slow connection, “meet again?”, recurring groups, an end-of-quarter keep list, overlapping class schedules next quarter.</li>
+                        <li><strong>Treat safety and privacy as features.</strong> On two sheets — UW email verification, a check-in shared with a close friend, matches revealed only when mutual, profile details that unlock over time.</li>
+                    </ul>
+                    <p>
+                        The first three threads became the three concepts we scored. The last two did
+                        not survive as standalone ideas, but they are the ones we keep returning to.
+                    </p>
+
+                    <h3 class="case-subhead">Three concepts we took forward</h3>
+                    <ol class="case-concepts">
+                        <li class="case-concept">
+                            <div class="case-concept__head">
+                                <h4>Activity Buddy</h4>
+                                <span class="case-score-badge">31<span>/36</span></span>
+                            </div>
+                            <p>
+                                Find other students to join a campus activity with — working out at the
+                                IMA, eating at the HUB, studying at the library. Doing something together
+                                gives the first meeting a purpose, so students get to know each other
+                                while the activity carries the conversation.
+                            </p>
+                            <p class="case-concept__link">Answers Finding 01 — shared experiences create natural openings.</p>
+                        </li>
+                        <li class="case-concept">
+                            <div class="case-concept__head">
+                                <h4>Conversation Starter Card</h4>
+                                <span class="case-score-badge">32<span>/36</span></span>
+                            </div>
+                            <p>
+                                Three simple, casual icebreaker questions offered at the start of a
+                                conversation. It takes the weight off a one-on-one exchange with someone
+                                new and gives students a first step that doesn’t have to be invented
+                                on the spot.
+                            </p>
+                            <p class="case-concept__link">Answers Finding 03 — comfort levels differ, and starting is the hard part.</p>
+                        </li>
+                        <li class="case-concept">
+                            <div class="case-concept__head">
+                                <h4>Interest-based Matching</h4>
+                                <span class="case-score-badge">30<span>/36</span></span>
+                            </div>
+                            <p>
+                                Match students on specific shared interests or activities rather than
+                                proximity alone. Having something in common gives an easy starting point
+                                and makes it likelier the two have a reason to meet again.
+                            </p>
+                            <p class="case-concept__link">Answers Finding 02 — connections need somewhere to go after the first conversation.</p>
+                        </li>
+                    </ol>
+
+                    <h3 class="case-subhead">How we scored them</h3>
+                    <p>
+                        We rated each concept 1–3 against six criteria and weighted them by how much
+                        each one mattered to this project, for a maximum of 36.
+                    </p>
+
+                    <table class="case-table case-table--score">
+                        <caption class="case-label">Weighted concept evaluation</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Criterion</th>
+                                <th scope="col">Weight</th>
+                                <th scope="col">Activity Buddy</th>
+                                <th scope="col">Conversation Starter Card</th>
+                                <th scope="col">Interest-based Matching</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Novelty &amp; originality</th>
+                                <td data-label="Weight">1</td>
+                                <td data-label="Activity Buddy">2</td>
+                                <td data-label="Conversation Starter Card">3</td>
+                                <td data-label="Interest-based Matching">2</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Value for the user</th>
+                                <td data-label="Weight">3</td>
+                                <td data-label="Activity Buddy">3</td>
+                                <td data-label="Conversation Starter Card">3</td>
+                                <td data-label="Interest-based Matching">3</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Serves collaboration</th>
+                                <td data-label="Weight">3</td>
+                                <td data-label="Activity Buddy">3</td>
+                                <td data-label="Conversation Starter Card">3</td>
+                                <td data-label="Interest-based Matching">2</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Scope of the idea</th>
+                                <td data-label="Weight">2</td>
+                                <td data-label="Activity Buddy">2</td>
+                                <td data-label="Conversation Starter Card">3</td>
+                                <td data-label="Interest-based Matching">3</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Supports mental health</th>
+                                <td data-label="Weight">1</td>
+                                <td data-label="Activity Buddy">3</td>
+                                <td data-label="Conversation Starter Card">1</td>
+                                <td data-label="Interest-based Matching">3</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Serves accountability</th>
+                                <td data-label="Weight">2</td>
+                                <td data-label="Activity Buddy">2</td>
+                                <td data-label="Conversation Starter Card">2</td>
+                                <td data-label="Interest-based Matching">2</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th scope="row">Weighted total</th>
+                                <td data-label="Max">36</td>
+                                <td data-label="Activity Buddy">31</td>
+                                <td data-label="Conversation Starter Card">32</td>
+                                <td data-label="Interest-based Matching">30</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+
+                    <p class="case-note">
+                        All three landed within two points of each other, so the matrix narrowed the
+                        field rather than picking a winner. What it did make clear is where each concept
+                        is weak: the Conversation Starter Card scored lowest on supporting mental health,
+                        and Interest-based Matching on encouraging people to actually interact.
+                    </p>
+
+                    <p class="case-label">What each criterion asked</p>
+                    <ul class="case-list case-list--tight">
+                        <li><strong>Novelty &amp; originality.</strong> How unique, creative, and different is the idea from existing solutions?</li>
+                        <li><strong>Value for the user.</strong> How useful is the idea in addressing users’ needs and problems?</li>
+                        <li><strong>Serves collaboration.</strong> How well does the idea encourage users to communicate, interact, and participate together?</li>
+                        <li><strong>Scope of the idea.</strong> How clearly defined, realistic, and appropriately sized is the idea for the project?</li>
+                        <li><strong>Supports mental health.</strong> How well does the idea promote users’ emotional well-being and create a positive social experience?</li>
+                        <li><strong>Serves accountability.</strong> How well does the idea encourage safety, responsibility, respect, and consideration for others?</li>
+                    </ul>
+
+                    <figure class="case-figure case-figure--art case-figure--compact">
+                        <a class="case-zoom" href="assets/dubble-idea-evaluation.png" target="_blank" rel="noopener">
+                            <img src="assets/dubble-idea-evaluation.png" loading="lazy" decoding="async"
+                                 alt="Spreadsheet of the weighted evaluation matrix, scoring Activity Buddy, Conversation Starter Card, and Interest-based Matching against six criteria, with weighted totals of 31, 32, and 30 out of 36 and a written justification under each concept.">
+                        </a>
+                        <figcaption>The original scoring sheet, with our written justification under each concept.</figcaption>
+                    </figure>
+
+                    <div class="case-pending">
+                        <p class="case-label">Still to come</p>
+                        <h4>This section grows as the project continues into Winter quarter.</h4>
+                        <ul>
+                            <li>Choosing between the three concepts</li>
+                            <li>Feature definition for the chosen concept</li>
+                            <li>Refined wireframes and design alternatives</li>
+                            <li>Feedback on the concepts from students</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 06. The solution -->
+                <section class="case-section" id="solution">
+                    <p class="case-eyebrow">06 / The solution <span class="case-status">Coming Winter 2027</span></p>
+                    <h2>Still taking shape.</h2>
+                    <p>
+                        Dubble’s final design direction is still being developed. As our team keeps
+                        exploring ideas and evaluating potential solutions, the research findings are what
+                        guide our design decisions.
+                    </p>
+                    <p>
+                        The goal is an experience that answers students’ actual needs and supports more
+                        comfortable, meaningful social connections.
+                    </p>
+
+                    <div class="case-pending">
+                        <p class="case-label">Reserved for the next stage</p>
+                        <h4>What will be documented here.</h4>
+                        <ul>
+                            <li>Final design direction</li>
+                            <li>Core features</li>
+                            <li>High-fidelity interface screens</li>
+                            <li>User flows</li>
+                            <li>Interactive prototype</li>
+                            <li>How the design responds to each research finding</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 07. Reflection -->
+                <section class="case-section" id="reflection">
+                    <p class="case-eyebrow">07 / Reflection</p>
+                    <h2>What we’ve learned so far.</h2>
+                    <p>
+                        This project has shown us that meaningful social connections are more complex than
+                        simply creating opportunities for people to meet.
+                    </p>
+                    <p>
+                        Through the interviews, we began to see how shared experiences, individual
+                        preferences, comfort levels, and repeated interactions all shape the way students
+                        build relationships.
+                    </p>
+
+                    <ul class="case-list">
+                        <li><strong>Interviews changed the question.</strong> We started out thinking about how to introduce students to each other, and ended up asking what makes them want to stay in touch.</li>
+                        <li><strong>Assumptions did not survive contact.</strong> We expected students to want more ways to meet people; several described having enough contact already, and wanting something easier to sustain.</li>
+                        <li><strong>Qualitative data takes work.</strong> Organizing transcripts into observations and themes was where the patterns actually appeared — not in any single interview.</li>
+                        <li><strong>Four students, four different needs.</strong> Our participants’ differences made it clear a single social experience would not fit all of them.</li>
+                        <li><strong>Scoring did not decide for us.</strong> Our three concepts finished within two points of each other, which told us a weighted matrix is a thinking tool rather than a decision — the choice still needs student feedback.</li>
+                        <li><strong>What we want to look at next.</strong> How repeated, low-pressure interaction could be supported by design — and where students draw the line on privacy and trust.</li>
+                    </ul>
+
+                    <div class="case-pending">
+                        <p class="case-label">To be written</p>
+                        <h4>The rest of the reflection comes once the design work is done.</h4>
+                        <ul>
+                            <li>Lessons from design development</li>
+                            <li>Feedback and usability testing</li>
+                            <li>What changed between the original concept and the final solution</li>
+                            <li>What we would improve with more time</li>
+                        </ul>
+                    </div>
+
+                    <nav class="case-next" aria-label="All case studies">
+                        <a class="case-back case-next__back" href="work.html" data-transition-color="#FF8F3C">
+                            <span aria-hidden="true">&larr;</span> All work
+                        </a>
+                        <ol class="case-jump">
+                        <li class="case-jump__item">
+                            <span class="case-jump__current" aria-current="page">
+                                <span class="case-jump__num">01</span>
+                                <span class="case-jump__name">Dubble</span>
+                                <span class="case-jump__here">You are here</span>
+                            </span>
+                        </li>
+                        <li class="case-jump__item">
+                            <a href="project-two.html" data-transition-color="#15323A" data-transition-origin=".case-jump__name" style="--jump-color: #15323A">
+                                <span class="case-jump__num">02</span>
+                                <span class="case-jump__name">Future Compass</span>
+                                <span class="case-jump__go" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </li>
+                        <li class="case-jump__item">
+                            <a href="project-three.html" data-transition-color="#ECEEEE" data-transition-origin=".case-jump__name" style="--jump-color: #213A18">
+                                <span class="case-jump__num">03</span>
+                                <span class="case-jump__name">GolfFinderUW</span>
+                                <span class="case-jump__go" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </li>
+                        </ol>
+                    </nav>
+                </section>
+
+            </div>
+
+        </main>
+
+    </section>
+
+    <!-- Site footer. Replace the placeholder links (email, LinkedIn). -->
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__intro">
+                <h2>Thanks for looking a little closer.</h2>
+                <p>
+                    Every project here began with a small observation.<br>
+                    Let’s connect, share ideas, and keep exploring.
+                </p>
+                <p class="site-footer__copy">© Won Kim, 2026</p>
+            </div>
+
+            <nav class="site-footer__cols" aria-label="Footer">
+                <div class="site-footer__col">
+                    <h3>Contact</h3>
+                    <a href="mailto:wkwon12305@gmail.com">Email</a>
+                    <a href="https://www.linkedin.com/in/won-k-b5202040b" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+                <div class="site-footer__col">
+                    <h3>Navigation</h3>
+                    <a href="about.html" data-transition-color="#F7DBB8">About</a>
+                    <a href="work.html" data-transition-color="#FF8F3C">Work</a>
+                    <a href="contact.html" data-transition-color="#8CE7DB">Play</a>
+                    <!-- Put your resume at assets/resume.pdf (or change the link) -->
+                    <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+                </div>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- Back-to-top button, bottom right (scroll-top.js) -->
+    <button class="scroll-top" type="button" data-scroll-top data-show-after="480" aria-label="Back to top"></button>
+
+    <script src="blur-text.js" defer></script>
+    <script src="line-sidebar.js" defer></script>
+    <script src="scroll-top.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Change the title to your project's name -->
+    <title>GolfFinderUW | Won Kim</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="style.css">
+    <script src="page-transition.js"></script>
+    <script src="rubber-nav.js" defer></script>
+</head>
+
+<body>
+
+    <section class="work-page case-page">
+
+        <!-- Navigation (same as every other page) -->
+        <header class="work-header">
+
+            <!-- Main nav (rubber-nav.js). WON goes home. -->
+            <nav class="rubber-nav" aria-label="Main">
+                <a class="rubber-nav__item rubber-nav__item--home" href="index.html" data-color="#FDFCFC" data-ink="#1C2628" data-transition-to="#FDFCFC">WON</a>
+                <a class="rubber-nav__item" href="about.html" data-color="#F7DBB8" data-ink="#1C2628" data-transition-to="#F7DBB8">about</a>
+                <a class="rubber-nav__item" href="work.html" aria-current="page" data-color="#FF8F3C" data-ink="#1C2628" data-transition-to="#FF8F3C">work</a>
+                <a class="rubber-nav__item" href="contact.html" data-color="#8CE7DB" data-ink="#1C2628" data-transition-to="#8CE7DB">play</a>
+                <div class="rubber-nav__thumb" aria-hidden="true">
+                    <span class="rubber-nav__item rubber-nav__item--home rubber-nav__copy">WON</span>
+                    <span class="rubber-nav__item rubber-nav__copy">about</span>
+                    <span class="rubber-nav__item rubber-nav__copy">work</span>
+                    <span class="rubber-nav__item rubber-nav__copy">play</span>
+                </div>
+            </nav>
+        </header>
+
+        <div class="header-divider"></div>
+
+        <main class="case">
+
+            <!--
+                Section rail (line-sidebar.js). To add or remove a section,
+                copy or delete an <li> here and the matching <section> below
+                — the link's href must match the section's id. The 01, 02, 03
+                numbers and the marker lines are added by the script.
+            -->
+            <aside class="case-rail">
+                <nav
+                    class="line-sidebar"
+                    data-line-sidebar
+                    aria-label="Case study sections"
+                    data-accent-color="#F28329"
+                    data-text-color="#6E8084"
+                    data-marker-color="#C3D0D1"
+                    data-proximity-radius="120"
+                    data-max-shift="18"
+                    data-falloff="smooth"
+                    data-marker-length="46"
+                    data-item-gap="22"
+                    data-font-size="1"
+                    data-smoothing="120"
+                    data-scroll-offset="110"
+                >
+                    <ul class="line-sidebar__list">
+                        <li class="line-sidebar__item"><a href="#overview">Overview</a></li>
+                        <li class="line-sidebar__item"><a href="#challenge">The challenge</a></li>
+                        <li class="line-sidebar__item"><a href="#research">Research</a></li>
+                        <li class="line-sidebar__item"><a href="#problem">Defining the problem</a></li>
+                        <li class="line-sidebar__item"><a href="#ideas">Exploring ideas</a></li>
+                        <li class="line-sidebar__item"><a href="#solution">The solution</a></li>
+                        <li class="line-sidebar__item"><a href="#reflection">Reflection</a></li>
+                    </ul>
+                </nav>
+            </aside>
+
+            <div class="case-body">
+
+                <a class="case-back" href="work.html" data-transition-color="#FF8F3C">
+                    <span aria-hidden="true">&larr;</span> All work
+                </a>
+
+                <!-- 01. Overview -->
+                <section class="case-section" id="overview">
+                    <p class="case-eyebrow">01 / Overview <span class="case-status">Ongoing</span></p>
+                    <h1 data-blur-text data-start="200" data-delay="80">GolfFinderUW</h1>
+                    <p class="case-lead" data-blur-text data-start="600" data-delay="25">
+                        Helping UW students find a golf partner, compare tee times, and check the
+                        weather before heading out.
+                    </p>
+
+                    <figure class="case-figure case-figure--cover" data-blur-in data-start="500">
+                        <div class="case-figure__media">
+                            <a class="case-zoom" href="assets/02-posted-tee-times.png" target="_blank" rel="noopener">
+                                <img src="assets/02-posted-tee-times.png" alt="The GolfFinderUW browse page showing two posted tee-time cards with course names, cities, rain probability and interest counts." loading="lazy">
+                            </a>
+                        </div>
+                        <figcaption>
+                            The browse page: posted rounds with course information, hourly rain
+                            probability, and interest counts.
+                        </figcaption>
+                    </figure>
+
+                    <p>
+                        GolfFinderUW is a web app that helps University of Washington students find
+                        other students to play golf with. A student posts a tee time they found,
+                        sees the hourly rain forecast for that course and hour, and can express
+                        interest in joining the round.
+                    </p>
+                    <p class="case-statement">
+                        Finding an available tee time is one thing. Finding someone who is free to
+                        play it is another.
+                    </p>
+
+                    <dl class="case-meta">
+                        <div class="case-meta__row">
+                            <dt>Course</dt>
+                            <dd>HCDE 310 — Introduction to Human–Computer Interaction Programming, University of Washington</dd>
+                        </div>
+                        <div class="case-meta__row">
+                            <dt>Timeline</dt>
+                            <dd>Autumn 2026 — ongoing</dd>
+                        </div>
+                        <div class="case-meta__row">
+                            <dt>Team</dt>
+                            <dd>Two-person team, with Roger</dd>
+                        </div>
+                        <div class="case-meta__row">
+                            <dt>My role</dt>
+                            <dd>Concept development, interaction flows, API research, data modeling, implementation</dd>
+                        </div>
+                        <div class="case-meta__row">
+                            <dt>Tools</dt>
+                            <dd>Figma for mockups, wireframes and user flows. Python, Flask, Jinja2, JavaScript, JSON, pytest, Git &amp; GitHub for the build.</dd>
+                        </div>
+                        <div class="case-meta__row">
+                            <dt>APIs</dt>
+                            <dd>GolfCore Course Data, Open-Meteo Forecast</dd>
+                        </div>
+                    </dl>
+
+                    <h3 class="case-subhead">What I contributed</h3>
+                    <ul class="case-list case-list--tight">
+                        <li>Concept sketches and user-flow diagrams, in Figma, for all three initial ideas.</li>
+                        <li>Mockups and interaction flows for the proposal.</li>
+                        <li>Research and documentation of the GolfCore and Open-Meteo APIs.</li>
+                        <li>The data model, success criteria, and AI-use plan.</li>
+                        <li>Both API integrations, course caching, and the browse and posting routes.</li>
+                        <li>Course and weather rendering in the page template.</li>
+                        <li>The system flow diagram and demo screenshots.</li>
+                    </ul>
+                    <p class="case-note">
+                        Roger implemented the interest button, the JSON persistence helpers,
+                        interest counts, live count polling, and the automated test suite.
+                    </p>
+
+                    <table class="case-table">
+                        <caption class="case-label">Project timeline</caption>
+                        <thead>
+                            <tr><th scope="col">Date</th><th scope="col">Milestone</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">Oct 28</th><td data-label="Milestone">First Open-Meteo API call</td></tr>
+                            <tr><th scope="row">Early Nov</th><td data-label="Milestone">P1 — three concept sketches, user flows, app drafts</td></tr>
+                            <tr><th scope="row">Nov 22</th><td data-label="Milestone">P2 proposal submitted</td></tr>
+                            <tr><th scope="row">Nov 24</th><td data-label="Milestone">First end-to-end browser check</td></tr>
+                            <tr><th scope="row">Nov 26</th><td data-label="Milestone">GolfCore and Open-Meteo connected live</td></tr>
+                            <tr><th scope="row">Nov 28</th><td data-label="Milestone">Instructor critique and scope revision</td></tr>
+                            <tr class="case-table__highlight"><th scope="row">Nov 29</th><td data-label="Milestone">HW6 working checkpoint submitted</td></tr>
+                            <tr><th scope="row">Dec 4</th><td data-label="Milestone">Planned usability test with three UW student golfers</td></tr>
+                            <tr><th scope="row">December</th><td data-label="Milestone">P3 final project</td></tr>
+                        </tbody>
+                    </table>
+                </section>
+
+                <!-- 02. The challenge -->
+                <section class="case-section" id="challenge">
+                    <p class="case-eyebrow">02 / The challenge</p>
+                    <h2>Finding a golf partner is harder than finding a tee time.</h2>
+                    <p>
+                        The problem came from a common situation for UW golfers: someone finds a
+                        tee time, then still has to work out who is free to play it.
+                    </p>
+                    <blockquote class="case-quote">
+                        Our app is for UW students who want to play golf near Seattle and need
+                        someone to play with. They might find a tee time on a course website and
+                        still have to text friends to see who’s free.
+                    </blockquote>
+                    <p>
+                        As the project developed we narrowed the audience: UW student golfers whose
+                        friends are not free for a particular round, including club members who
+                        want to play outside the scheduled meetup. The meetup gives them a regular
+                        place to play; the app helps them find interest in another course and time.
+                    </p>
+
+                    <h3 class="case-subhead">Why the existing options fall short</h3>
+                    <ol class="case-findings">
+                        <li class="case-finding">
+                            <p class="case-label case-label--accent">01</p>
+                            <h4>Group chats are temporary and hard to browse.</h4>
+                            <p>
+                                Finding a partner means sending a message and waiting. There is no
+                                persistent, browsable record of someone wanting to play a
+                                particular course at a particular time.
+                            </p>
+                        </li>
+                        <li class="case-finding">
+                            <p class="case-label case-label--accent">02</p>
+                            <h4>Club meetups happen at a fixed time.</h4>
+                            <p>
+                                The UW Golf Club meetup is a regular opportunity to play, but it
+                                does not help someone free on a Tuesday afternoon, or someone who
+                                wants to visit a different course.
+                            </p>
+                        </li>
+                        <li class="case-finding">
+                            <p class="case-label case-label--accent">03</p>
+                            <h4>Booking sites solve the wrong half of the problem.</h4>
+                            <p>
+                                They show which slots are open, not whether another UW student
+                                wants to play one. They help you find a slot, not a partner.
+                            </p>
+                        </li>
+                    </ol>
+
+                    <h3 class="case-subhead">A second problem: Seattle weather</h3>
+                    <p>
+                        A generic Seattle forecast is not much use when you are comparing two tee
+                        times at different courses and different hours. Students need the rain
+                        probability for the course and hour they are actually considering. This
+                        became the project’s clearest differentiator.
+                    </p>
+                    <p class="case-takeaway">
+                        <strong>The problem</strong> Finding a tee time is easy. Finding someone to
+                        play it with — and knowing whether it is going to rain on you — is the part
+                        nobody has built for students.
+                    </p>
+                </section>
+
+                <!-- 03. Research -->
+                <section class="case-section" id="research">
+                    <p class="case-eyebrow">03 / Research</p>
+                    <h2>Feasibility, critique, and a test still to come.</h2>
+                    <p>
+                        Research at this checkpoint was technical feasibility work, secondary
+                        research, and expert critique. I have not run user interviews or
+                        observations yet, so nothing here is treated as a validated user finding.
+                        A usability test is planned for December 4.
+                    </p>
+
+                    <h3 class="case-subhead">Technical feasibility</h3>
+                    <table class="case-table case-table--landscape">
+                        <caption class="case-label">What each API gives the product</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">API</th>
+                                <th scope="col">What it provides</th>
+                                <th scope="col">Limits</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">GolfCore Course Data</th>
+                                <td data-label="What it provides">Course name and city, region and coordinates, hole count and total par, architect and year built.</td>
+                                <td data-label="Limits">500 requests a month, 10 a minute, on the free plan.</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Open-Meteo Forecast</th>
+                                <td data-label="What it provides">Hourly forecasts, including <code>precipitation_probability</code>. No API key needed for non-commercial use.</td>
+                                <td data-label="Limits">Roughly a 16-day forecast horizon.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h3 class="case-subhead">The technical detail that shaped the experience</h3>
+                    <p>
+                        The two APIs speak differently. GolfCore returns a course’s coordinates;
+                        Open-Meteo returns weather by the hour.
+                    </p>
+                    <blockquote class="case-quote">
+                        The API returns weather information by hour rather than by golf tee time.
+                        This means my app needs to match the student’s selected tee time to the
+                        corresponding hourly forecast.
+                    </blockquote>
+                    <p>
+                        So the app could not show a general daily forecast. It had to match a tee
+                        time to the right hourly row using the course’s coordinates — a 14:30 tee
+                        time reads the 14:00 row. I matched on the timestamp rather than on an
+                        item’s position in the forecast list, and verified it on November 29: a
+                        14:30 tee time returned the 14:00 value of 1%.
+                    </p>
+
+                    <h3 class="case-subhead">A rate limit became a design decision</h3>
+                    <p>
+                        GolfCore’s free plan allows 500 requests a month. Calling it on every page
+                        refresh would burn through that quickly — a page showing three posted tee
+                        times would spend three requests each time it loaded. Course coordinates do
+                        not change, so I added a cache: once a course is resolved it is saved and
+                        reused.
+                    </p>
+
+                    <h3 class="case-subhead">Expert critique</h3>
+                    <p>
+                        On November 28 our instructor, Paula Te, reviewed the P2 proposal and
+                        challenged both the product’s positioning and the detail of the
+                        interaction.
+                    </p>
+                    <blockquote class="case-quote">
+                        Who exactly is this for (new golfers? people whose friends don’t play?),
+                        and why would they use this instead of the UW Golf Club meetup or a group
+                        chat?
+                    </blockquote>
+                    <blockquote class="case-quote">
+                        “I’m interested” feels weaker than “Join” — what is your rationale for this
+                        design decision?
+                    </blockquote>
+                    <blockquote class="case-quote">
+                        Your core screen is a tee-time card (course, time, rain chance, interest
+                        count), but the mockups don’t show it yet.
+                    </blockquote>
+                    <p>
+                        A further critique raised a social question I have not resolved: users may
+                        be students who do not know each other, so after someone taps “I’m
+                        interested”, how do they actually agree where to meet, say they are running
+                        late, or cancel — without putting personal contact details in the app?
+                    </p>
+                    <p class="case-takeaway">
+                        <strong>What I took from it</strong> A working technical concept is not
+                        enough. The experience has to communicate its value, and the mockups have
+                        to show the information students actually use to decide.
+                    </p>
+
+                    <div class="case-pending">
+                        <p class="case-label">Planned — December 4, 2026</p>
+                        <h4>Usability test with three UW student golfers</h4>
+                        <p>
+                            Participants to be recruited at the UW Golf Club range meetup. Not yet
+                            confirmed, and no findings exist yet.
+                        </p>
+                        <table class="case-table">
+                            <thead>
+                                <tr><th scope="col">Participant</th><th scope="col">What I want to learn</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">A relatively new golfer</th><td data-label="What I want to learn">Whether the tee-time card and rain chance are easy to understand.</td></tr>
+                                <tr><th scope="row">A club regular</th><td data-label="What I want to learn">Whether posting a round outside the meetup adds anything.</td></tr>
+                                <tr><th scope="row">Someone whose friends are rarely free</th><td data-label="What I want to learn">Whether a specific time and an interest count make finding a round easier.</td></tr>
+                            </tbody>
+                        </table>
+                        <p class="case-label">Tasks</p>
+                        <ol class="case-list case-list--tight">
+                            <li>Find a round you would consider playing.</li>
+                            <li>Explain how the weather affects your choice.</li>
+                            <li>Add, then remove, your interest.</li>
+                            <li>Tell me what you expect to happen after you express interest.</li>
+                        </ol>
+                        <p class="case-label">Success criteria, set in advance</p>
+                        <ul class="case-list case-list--tight">
+                            <li>At least two of three find a tee time and express interest unaided.</li>
+                            <li>At least two of three understand what the interest count means.</li>
+                            <li>All three can identify the course, tee time, and rain chance on a post.</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <!-- 04. Defining the problem -->
+                <section class="case-section" id="problem">
+                    <p class="case-eyebrow">04 / Defining the problem</p>
+                    <h2>Five insights that shaped the build.</h2>
+
+                    <div class="case-insights">
+                        <div class="case-insight">
+                            <p class="case-label case-label--accent">Insight 01</p>
+                            <h4>The missing information is whether someone else wants to play.</h4>
+                            <p>
+                                Availability is already public on booking sites. What is missing is
+                                a lightweight way to signal interest before committing — which
+                                pointed to a toggle rather than a reservation.
+                            </p>
+                        </div>
+                        <div class="case-insight">
+                            <p class="case-label case-label--accent">Insight 02</p>
+                            <h4>Weather can decide the round.</h4>
+                            <p>
+                                Someone might skip a round at a 70% chance of rain and look for
+                                another time. Forecasts are fetched live per card rather than
+                                stored, so they are never stale.
+                            </p>
+                        </div>
+                        <div class="case-insight">
+                            <p class="case-label case-label--accent">Insight 03</p>
+                            <h4>Expressing interest is not the same as joining.</h4>
+                            <p>
+                                “I’m interested” lets someone say they might play before making a
+                                firm plan. It reserves nothing and confirms nothing, and a second
+                                click removes it.
+                            </p>
+                        </div>
+                        <div class="case-insight">
+                            <p class="case-label case-label--accent">Insight 04</p>
+                            <h4>Collect as little personal information as possible.</h4>
+                            <p>
+                                The original model held student names and IDs the project never
+                                needed. It now uses a random per-browser session ID — no accounts,
+                                names, emails, or real student IDs.
+                            </p>
+                        </div>
+                        <div class="case-insight">
+                            <p class="case-label case-label--accent">Insight 05</p>
+                            <h4>Technical limits can become design decisions.</h4>
+                            <p>
+                                The 500-request monthly cap made caching necessary. Course
+                                coordinates do not change, so a resolved course is saved to
+                                <code>courses.json</code> and reused.
+                            </p>
+                        </div>
+                    </div>
+
+                    <h3 class="case-subhead">Design opportunities</h3>
+                    <ul class="case-list">
+                        <li><strong>Make rounds comparable at a glance.</strong> Course, date and time, rain chance, and interest count on one card.</li>
+                        <li><strong>Lower the commitment barrier.</strong> Make expressing interest anonymous and reversible.</li>
+                        <li><strong>Keep it current.</strong> Update interest counts without a page reload.</li>
+                        <li><strong>Design for failure.</strong> If a weather lookup fails, keep the tee time visible instead of hiding the card.</li>
+                    </ul>
+
+                    <p class="case-statement">
+                        GolfFinderUW helps UW students whose friends don’t play golf find a posted
+                        round that fits their schedule, and check the rain chance before expressing
+                        interest.
+                    </p>
+
+                    <figure class="case-figure">
+                        <div class="case-figure__media">
+                            <a class="case-zoom" href="assets/golf-data-model.png" target="_blank" rel="noopener">
+                                <img src="assets/golf-data-model.png" alt="The data model from the P2 proposal, showing entities and fields." loading="lazy">
+                            </a>
+                        </div>
+                        <figcaption>
+                            The proposal’s data model. Moving to implementation I dropped the
+                            student entity entirely and removed an address field GolfCore never
+                            returned.
+                        </figcaption>
+                    </figure>
+                </section>
+
+                <!-- 05. Exploring ideas -->
+                <section class="case-section" id="ideas">
+                    <p class="case-eyebrow">05 / Exploring ideas</p>
+                    <h2>Three concepts, one flow, and a critique that reset the mockups.</h2>
+                    <p>
+                        Before settling on GolfFinderUW we explored three concepts. Each had the
+                        same shape: a student posts an activity, others express interest, and
+                        external data supplies the context that helps people decide.
+                    </p>
+
+                    <table class="case-table case-table--landscape">
+                        <caption class="case-label">The three concepts</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Concept</th>
+                                <th scope="col">Problem</th>
+                                <th scope="col">Data sources</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="case-table__highlight">
+                                <th scope="row">GolfFinderUW</th>
+                                <td data-label="Problem">Can’t find anyone free to golf with.</td>
+                                <td data-label="Data sources">GolfCore + Open-Meteo</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">UWstudbud</th>
+                                <td data-label="Problem">Easier to focus when someone else is at the table working.</td>
+                                <td data-label="Data sources">UW Libraries hours + UW campus buildings</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">UrideWme</th>
+                                <td data-label="Problem">Want to reach a park at the weekend without a car.</td>
+                                <td data-label="Data sources">Seattle Parks + King County Metro GTFS</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <figure class="case-figure case-figure--wide">
+                        <div class="case-figure__media">
+                            <img src="assets/app_draft.png" alt="Three early app concept drafts sketched side by side." loading="lazy">
+                        </div>
+                        <figcaption>The three P1 concepts. GolfFinderUW was taken forward.</figcaption>
+                    </figure>
+
+                    <h3 class="case-subhead">Mapping the flow</h3>
+                    <p>
+                        The first flow ran: home, pick a date, loading, browse courses, select a
+                        tee time and tap “I’m interested”, see the updated count, decide whether to
+                        join, thank you. Error and empty states were in it from the start — tee
+                        times stay visible when weather fails, and an empty board offers to add one.
+                    </p>
+
+                    <figure class="case-figure case-figure--wide">
+                        <div class="case-figure__media">
+                            <a class="case-zoom" href="assets/golf_userflow.png" target="_blank" rel="noopener">
+                                <img src="assets/golf_userflow.png" alt="The GolfFinderUW user flow diagram, covering browse, interest, empty and weather-error paths." loading="lazy">
+                            </a>
+                        </div>
+                        <figcaption>
+                            The GolfFinderUW flow, including the empty and weather-error paths.
+                        </figcaption>
+                    </figure>
+
+                    <h3 class="case-subhead">The mockups, and what they missed</h3>
+                    <p>
+                        I wireframed the flow and built the mockups in Figma, covering four mobile
+                        screens.
+                    </p>
+                    <figure class="case-figure case-figure--wide">
+                        <div class="case-figure__media">
+                            <a class="case-zoom" href="assets/golf-mockups.png" target="_blank" rel="noopener">
+                                <img src="assets/golf-mockups.png" alt="Four mobile mockup screens: loading, browse courses, course detail, and a date and time picker." loading="lazy">
+                            </a>
+                        </div>
+                        <figcaption>
+                            Four mobile screens from P2: loading, browse, course detail, and the
+                            date and time picker.
+                        </figcaption>
+                    </figure>
+                    <p>The critique found gaps I had not seen:</p>
+                    <ul class="case-list case-list--tight">
+                        <li>Headers from the other two P1 concepts were still sitting above the frames.</li>
+                        <li>One screen showed both “Join” and “I’m interested” without explaining the difference.</li>
+                        <li>The first step of the flow — choosing a date — was not shown at all.</li>
+                        <li>No screen showed the weather, even though rain probability had become a core feature.</li>
+                        <li>The course grid used stock photography instead of the card the app would actually render.</li>
+                    </ul>
+                    <p class="case-takeaway">
+                        <strong>What that taught me</strong> A screen can look finished without
+                        communicating the product’s most important value. Visual completeness and
+                        design completeness are not the same thing.
+                    </p>
+
+                    <h3 class="case-subhead">Mapping the system</h3>
+                    <p>
+                        I drew the system flow by hand for HW6. A browse request runs seven steps:
+                        open the page, load saved records, resolve the course through GolfCore,
+                        request the hourly forecast from Open-Meteo, cache any newly found course,
+                        render the template with post, course and weather data, and show the card.
+                    </p>
+                    <figure class="case-figure case-figure--wide">
+                        <div class="case-figure__media">
+                            <a class="case-zoom" href="assets/team-flow.jpg" target="_blank" rel="noopener">
+                                <img src="assets/team-flow.jpg" alt="Hand-drawn system flow diagram tracing a browse request through the app, both APIs, and the cache." loading="lazy">
+                            </a>
+                        </div>
+                        <figcaption>
+                            Hand-drawn system flow: how course data, weather, and saved posts come
+                            together to render one tee-time card.
+                        </figcaption>
+                    </figure>
+                </section>
+
+                <!-- 06. The solution -->
+                <section class="case-section" id="solution">
+                    <p class="case-eyebrow">06 / The solution <span class="case-status">Working prototype</span></p>
+                    <h2>One card that answers four questions at once.</h2>
+                    <p>
+                        GolfFinderUW is a working Flask web app. Its core interface is a tee-time
+                        card: <strong>where</strong> (course and city), <strong>when</strong> (date
+                        and tee time), <strong>will it rain</strong> (hourly probability), and
+                        <strong>does anyone else want to play</strong> (interest count).
+                    </p>
+
+                    <div class="case-figure-row">
+                        <figure class="case-figure">
+                            <div class="case-figure__media">
+                                <a class="case-zoom" href="assets/01-post-form.png" target="_blank" rel="noopener">
+                                    <img src="assets/01-post-form.png" alt="The posting form, with fields for course name, date and time." loading="lazy">
+                                </a>
+                            </div>
+                            <figcaption>Posting a tee time found elsewhere. Flask validates before saving.</figcaption>
+                        </figure>
+                        <figure class="case-figure">
+                            <div class="case-figure__media">
+                                <a class="case-zoom" href="assets/02-posted-tee-times.png" target="_blank" rel="noopener">
+                                    <img src="assets/02-posted-tee-times.png" alt="The browse page with posted rounds." loading="lazy">
+                                </a>
+                            </div>
+                            <figcaption>Browsing posted rounds, each with course, schedule, weather and interest.</figcaption>
+                        </figure>
+                    </div>
+
+                    <h3 class="case-subhead">Interest, and taking it back</h3>
+                    <div class="case-figure-row">
+                        <figure class="case-figure">
+                            <div class="case-figure__media">
+                                <a class="case-zoom" href="assets/03-interest-added.png" target="_blank" rel="noopener">
+                                    <img src="assets/03-interest-added.png" alt="A tee-time card after expressing interest, with an increased count and a Remove interest button." loading="lazy">
+                                </a>
+                            </div>
+                            <figcaption>The count rises and the button becomes “Remove interest”.</figcaption>
+                        </figure>
+                        <figure class="case-figure">
+                            <div class="case-figure__media">
+                                <a class="case-zoom" href="assets/04-interest-removed.png" target="_blank" rel="noopener">
+                                    <img src="assets/04-interest-removed.png" alt="The same card after removing interest, with the count back down." loading="lazy">
+                                </a>
+                            </div>
+                            <figcaption>Interest is reversible, and the count updates with it.</figcaption>
+                        </figure>
+                    </div>
+
+                    <h3 class="case-subhead">Decisions behind the interface</h3>
+                    <ul class="case-list">
+                        <li><strong>Live counts.</strong> Vanilla JavaScript polls the count endpoint every two seconds, so other open pages stay current without a refresh.</li>
+                        <li><strong>Course caching.</strong> Resolved courses are reused rather than re-requested, keeping the app inside GolfCore’s monthly quota.</li>
+                        <li><strong>Weather can fail quietly.</strong> A failed lookup never hides a posted tee time.</li>
+                        <li><strong>Writes are atomic.</strong> JSON saves use an atomic write, and a corrupt file is reported rather than overwritten.</li>
+                        <li><strong>Thin identity.</strong> No real names, emails, or student IDs are stored.</li>
+                    </ul>
+
+                    <h3 class="case-subhead">Verified end to end on November 29</h3>
+                    <table class="case-table case-table--landscape">
+                        <caption class="case-label">Verification results</caption>
+                        <thead>
+                            <tr><th scope="col">Test</th><th scope="col">Result</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row">Post “West Seattle”</th><td data-label="Result">GolfCore resolved the official name; Open-Meteo returned 4% at 11:00.</td></tr>
+                            <tr><th scope="row">Jefferson Park, Dec 5 at 14:00</th><td data-label="Result">5% chance of rain.</td></tr>
+                            <tr><th scope="row">Jackson Park, Nov 29 at 20:00</th><td data-label="Result">49% chance of rain.</td></tr>
+                            <tr class="case-table__highlight"><th scope="row">A 14:30 tee time</th><td data-label="Result">Correctly matched the 14:00 forecast row and returned 1%.</td></tr>
+                            <tr><th scope="row">Empty course name</th><td data-label="Result"><code>400</code> — “Enter a course name of 1–120 characters.”</td></tr>
+                            <tr><th scope="row">Past date</th><td data-label="Result"><code>400</code> — “Choose a future tee time.”</td></tr>
+                            <tr><th scope="row">Duplicate post</th><td data-label="Result"><code>409</code> — “That tee time is already posted.”</td></tr>
+                            <tr><th scope="row">Unknown course</th><td data-label="Result">Card still rendered; weather showed “Weather unavailable”.</td></tr>
+                            <tr><th scope="row">Forecast beyond ~16 days</th><td data-label="Result">“Weather unavailable”; the tee time stayed visible.</td></tr>
+                            <tr><th scope="row">Corrupt JSON file</th><td data-label="Result"><code>503</code> with a readable message; the file was not overwritten.</td></tr>
+                            <tr><th scope="row">Server restart</th><td data-label="Result">Interest remained saved.</td></tr>
+                            <tr><th scope="row">Automated test suite</th><td data-label="Result">6 of 6 passing.</td></tr>
+                        </tbody>
+                    </table>
+
+                    <h3 class="case-subhead">How it is put together</h3>
+                    <table class="case-table">
+                        <thead>
+                            <tr><th scope="col">File</th><th scope="col">Responsibility</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row"><code>app.py</code></th><td data-label="Responsibility">Routes, validation, JSON load and save, session identity</td></tr>
+                            <tr><th scope="row"><code>api.py</code></th><td data-label="Responsibility">GolfCore and Open-Meteo calls</td></tr>
+                            <tr><th scope="row"><code>templates/index.html</code></th><td data-label="Responsibility">Tee-time cards and the posting form</td></tr>
+                            <tr><th scope="row"><code>static/counts.js</code></th><td data-label="Responsibility">Two-second count polling</td></tr>
+                            <tr><th scope="row"><code>tests/test_interest.py</code></th><td data-label="Responsibility">Six automated tests</td></tr>
+                        </tbody>
+                    </table>
+
+                    <p class="case-note">
+                        The interface still uses system fonts and plain borders. Visual design was
+                        not the focus of this programming checkpoint, so these screenshots show
+                        working functionality rather than a finished visual system.
+                    </p>
+                </section>
+
+                <!-- 07. Reflection -->
+                <section class="case-section" id="reflection">
+                    <p class="case-eyebrow">07 / Reflection</p>
+                    <h2>A feature working is only part of it.</h2>
+                    <p>
+                        The decisions around a feature — what to show, what to leave out, and what
+                        happens when something fails — matter as much as whether it runs.
+                    </p>
+
+                    <ul class="case-list">
+                        <li><strong>A data model makes promises about data that may not exist.</strong> My proposal specified an <code>address</code> field GolfCore does not return, and a students file the app never needed. Next time I will make one real request to every endpoint before finalising the model.</li>
+                        <li><strong>Mockups have to show the actual value.</strong> Four screens, none of them showing the weather that became the product’s differentiator.</li>
+                        <li><strong>Designing failure states early paid off.</strong> “Weather unavailable, tee time still visible” appeared in the first sketch and survived into the proposal, the success criteria, the build, and the tests.</li>
+                        <li><strong>Technical constraints become design constraints.</strong> A 500-request cap produced course caching, which changed how fast the browse page loads.</li>
+                        <li><strong>A weaker commitment can be the better interaction.</strong> “I’m interested” looked like a wording choice until the critique made me justify it. A reversible, anonymous signal costs less to give.</li>
+                        <li><strong>Verifying AI-assisted code is part of the work.</strong> I checked both APIs live, confirmed the 14:30 to 14:00 match, deliberately broke the APIs to test failure paths, and ran the project from a clean folder to confirm my teammate could install it from <code>requirements.txt</code>.</li>
+                    </ul>
+
+                    <h3 class="case-subhead">What I would do next</h3>
+                    <ol class="case-list">
+                        <li><strong>Run the planned usability test.</strong> Three sessions are scheduled; no participant findings exist yet.</li>
+                        <li><strong>Solve the “now what?” problem.</strong> After someone taps interested, nothing helps them agree where to meet, say they are late, or cancel.</li>
+                        <li><strong>Replace typed course names with a picker.</strong> Back it with GolfCore and store posts against a stable <code>courseId</code>.</li>
+                        <li><strong>Add date-based browsing.</strong> The page currently shows every post, including past ones.</li>
+                        <li><strong>Use more of GolfCore.</strong> Hole count, par, year built and architect could help newer golfers find shorter, easier courses.</li>
+                        <li><strong>Improve the visual design.</strong> Refine the card so course, time, weather and interest are easy to scan.</li>
+                        <li><strong>Revisit session identity.</strong> Two tabs count as one person, clearing cookies loses interests, and a laptop and a phone count twice.</li>
+                    </ol>
+
+                    <h3 class="case-subhead">Where it stands</h3>
+                    <p>
+                        GolfFinderUW is a working local prototype, not a production booking
+                        platform. It runs as a single-process local app on JSON files rather than a
+                        database, it does not book or verify tee times, and interest counts
+                        represent browser sessions rather than verified people.
+                    </p>
+
+                    <ul class="case-stats">
+                        <li>
+                            <p class="case-stats__figure">2</p>
+                            <p class="case-stats__claim">live APIs integrated, across 4 application routes and 3 JSON stores.</p>
+                        </li>
+                        <li>
+                            <p class="case-stats__figure">6/6</p>
+                            <p class="case-stats__claim">automated tests passing at the HW6 checkpoint.</p>
+                        </li>
+                        <li>
+                            <p class="case-stats__figure">500</p>
+                            <p class="case-stats__claim">GolfCore requests a month — the limit that made caching a design decision.</p>
+                        </li>
+                        <li>
+                            <p class="case-stats__figure">2s</p>
+                            <p class="case-stats__claim">between live interest-count refreshes.</p>
+                        </li>
+                    </ul>
+
+                    <p class="case-takeaway">
+                        <strong>The biggest takeaway</strong> I learned to look past whether a
+                        feature works and ask whether it communicates the right value, matches what
+                        people expect, and still holds up when something goes wrong.
+                    </p>
+
+                    <nav class="case-next" aria-label="All case studies">
+                        <a class="case-back case-next__back" href="work.html" data-transition-color="#FF8F3C">
+                            <span aria-hidden="true">&larr;</span> All work
+                        </a>
+                        <ol class="case-jump">
+                        <li class="case-jump__item">
+                            <a href="project.html" data-transition-color="#2E1B52" data-transition-origin=".case-jump__name" style="--jump-color: #2E1B52">
+                                <span class="case-jump__num">01</span>
+                                <span class="case-jump__name">Dubble</span>
+                                <span class="case-jump__go" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </li>
+                        <li class="case-jump__item">
+                            <a href="project-two.html" data-transition-color="#15323A" data-transition-origin=".case-jump__name" style="--jump-color: #15323A">
+                                <span class="case-jump__num">02</span>
+                                <span class="case-jump__name">Future Compass</span>
+                                <span class="case-jump__go" aria-hidden="true">&rarr;</span>
+                            </a>
+                        </li>
+                        <li class="case-jump__item">
+                            <span class="case-jump__current" aria-current="page">
+                                <span class="case-jump__num">03</span>
+                                <span class="case-jump__name">GolfFinderUW</span>
+                                <span class="case-jump__here">You are here</span>
+                            </span>
+                        </li>
+                        </ol>
+                    </nav>
+                </section>
+
+            </div>
+
+        </main>
+
+    </section>
+
+    <!-- Site footer. Replace the placeholder links (email, LinkedIn). -->
+    <footer class="site-footer">
+        <div class="site-footer__inner">
+            <div class="site-footer__intro">
+                <h2>Thanks for looking a little closer.</h2>
+                <p>
+                    Every project here began with a small observation.<br>
+                    Let’s connect, share ideas, and keep exploring.
+                </p>
+                <p class="site-footer__copy">© Won Kim, 2026</p>
+            </div>
+
+            <nav class="site-footer__cols" aria-label="Footer">
+                <div class="site-footer__col">
+                    <h3>Contact</h3>
+                    <a href="mailto:wkwon12305@gmail.com">Email</a>
+                    <a href="https://www.linkedin.com/in/won-k-b5202040b" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+                <div class="site-footer__col">
+                    <h3>Navigation</h3>
+                    <a href="about.html" data-transition-color="#F7DBB8">About</a>
+                    <a href="work.html" data-transition-color="#FF8F3C">Work</a>
+                    <a href="contact.html" data-transition-color="#8CE7DB">Play</a>
+                    <!-- Put your resume at assets/resume.pdf (or change the link) -->
+                    <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+                </div>
+            </nav>
+        </div>
+    </footer>
+
+    <!-- Back-to-top button, bottom right (scroll-top.js) -->
+    <button class="scroll-top" type="button" data-scroll-top data-show-after="480" aria-label="Back to top"></button>
+
+    <script src="blur-text.js" defer></script>
+    <script src="line-sidebar.js" defer></script>
+    <script src="scroll-top.js" defer></script>
+</body>
+</html>
