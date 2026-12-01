@@ -11,11 +11,32 @@
 
     <link rel="stylesheet" href="style.css">
     <script src="page-transition.js"></script>
+    <script src="rubber-nav.js" defer></script>
 </head>
 
 <body>
     <section class="hero" id="home">
         <header class="hero-header">
+
+            <!--
+                Main nav (rubber-nav.js), shown only on tablet and phone.
+                On desktop the magnifier is the navigation, so this bar is
+                hidden there; on touch the magnifier's word links are far
+                too small to be the only way through the site.
+                WON is the current page here, so the thumb rests on it.
+            -->
+            <nav class="rubber-nav hero-nav" aria-label="Main">
+                <a class="rubber-nav__item rubber-nav__item--home" href="index.html" aria-current="page" data-color="#FDFCFC" data-ink="#1C2628" data-transition-to="#FDFCFC">WON</a>
+                <a class="rubber-nav__item" href="about.html" data-color="#F7DBB8" data-ink="#1C2628" data-transition-to="#F7DBB8">about</a>
+                <a class="rubber-nav__item" href="work.html" data-color="#FF8F3C" data-ink="#1C2628" data-transition-to="#FF8F3C">work</a>
+                <a class="rubber-nav__item" href="play.html" data-color="#8CE7DB" data-ink="#1C2628" data-transition-to="#8CE7DB">play</a>
+                <div class="rubber-nav__thumb" aria-hidden="true">
+                    <span class="rubber-nav__item rubber-nav__item--home rubber-nav__copy">WON</span>
+                    <span class="rubber-nav__item rubber-nav__copy">about</span>
+                    <span class="rubber-nav__item rubber-nav__copy">work</span>
+                    <span class="rubber-nav__item rubber-nav__copy">play</span>
+                </div>
+            </nav>
         </header>
 
         <div class="header-divider"></div>
